@@ -62,14 +62,14 @@ public class StaticEncounter {
 
     public String toString(boolean printLevel) {
         if (isEgg) {
-            return pkmn.fullName() + " (egg)";
+            return pkmn.fullName() + " (알)";
         }
         else if (!printLevel) {
             return pkmn.fullName();
         }
-        StringBuilder levelStringBuilder = new StringBuilder("Lv" + level);
+        StringBuilder levelStringBuilder = new StringBuilder("레벨 " + level);
         if (maxLevel > 0) {
-            levelStringBuilder.append("-").append(maxLevel);
+            levelStringBuilder.append("~").append(maxLevel);
         }
         boolean needToDisplayLinkedLevels = false;
         for (int i = 0; i < linkedEncounters.size(); i++) {
@@ -79,7 +79,7 @@ public class StaticEncounter {
         }
         if (needToDisplayLinkedLevels) {
             for (int i = 0; i < linkedEncounters.size(); i++) {
-                levelStringBuilder.append(" / ").append("Lv").append(linkedEncounters.get(i).level);
+                levelStringBuilder.append(" / ").append("레벨 ").append(linkedEncounters.get(i).level);
             }
         }
         return pkmn.fullName() + ", " + levelStringBuilder.toString();
