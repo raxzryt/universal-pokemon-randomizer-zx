@@ -747,7 +747,7 @@ public class Randomizer {
             IngameTrade oldT = oldTrades.get(i);
             IngameTrade newT = newTrades.get(i);
             log.printf("교환 %-11s -> %-11s %-11s        ->      %-11s -> %-15s %s" + NEWLINE,
-                    oldT.requestedPokemon != null ? oldT.requestedPokemon.fullName() : "Any",
+                    oldT.requestedPokemon != null ? oldT.requestedPokemon.fullName() : "아무 포켓몬",
                     oldT.nickname, oldT.givenPokemon.fullName(),
                     newT.requestedPokemon != null ? newT.requestedPokemon.fullName() : "Any",
                     newT.nickname, newT.givenPokemon.fullName());
