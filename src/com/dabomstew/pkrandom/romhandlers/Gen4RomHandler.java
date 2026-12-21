@@ -4221,18 +4221,31 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
 
         for (Pokemon pokemon : pokes) {
             if (pokemon == null || pokemon.number == Species.nincada
-                    || pokemon.evolutionsFrom.size() != 1) {
+                    || pokemon.evolutionsFrom.isEmpty()) {
                 continue;
             }
 
-            Evolution evolution = pokemon.evolutionsFrom.get(0);
-            if (evolution.type == EvolutionType.LEVEL_CREATE_EXTRA
-                    || evolution.type == EvolutionType.LEVEL_IS_EXTRA) {
-                continue;
+            if (pokemon.evolutionsFrom.size() == 1) {
+                // A single-path evolution can safely become a plain level-1 evolution.
+                Evolution evolution = pokemon.evolutionsFrom.get(0);
+                if (evolution.type == EvolutionType.LEVEL_CREATE_EXTRA
+                        || evolution.type == EvolutionType.LEVEL_IS_EXTRA) {
+                    continue;
+                }
+                evolution.type = EvolutionType.LEVEL;
+                evolution.extraInfo = 1;
+            } else {
+                // Keep split-evolution selectors (time, gender, stats, etc.) intact,
+                // but lower their level threshold to 1 when the method uses a level.
+                // This preserves multiple targets instead of making the first slot win.
+                for (Evolution evolution : pokemon.evolutionsFrom) {
+                    if (evolution.type.usesLevel()
+                            && evolution.type != EvolutionType.LEVEL_CREATE_EXTRA
+                            && evolution.type != EvolutionType.LEVEL_IS_EXTRA) {
+                        evolution.extraInfo = 1;
+                    }
+                }
             }
-
-            evolution.type = EvolutionType.LEVEL;
-            evolution.extraInfo = 1;
         }
     }
 
