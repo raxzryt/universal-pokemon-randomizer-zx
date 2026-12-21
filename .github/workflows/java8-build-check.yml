@@ -1,4 +1,4 @@
-name: Java 8 build check
+name: Java 8 build and GUI smoke test
 
 on:
   push:
@@ -10,51 +10,82 @@ on:
   workflow_dispatch:
 
 jobs:
-  compile:
+  compile-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: 저장소 가져오기
         uses: actions/checkout@v4
-      - name: Java 8 준비
+      - name: GUI Designer 폼 계측용 Java 11 준비
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+      - name: IntelliJ GUI Designer 폼 포함 빌드
+        run: mvn -B -DskipTests package
+      - name: 폼 초기화 코드 및 리소스 포함 확인
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s target/PokeRandoZX.jar
+          jar tf target/PokeRandoZX.jar | grep -q 'com/dabomstew/pkrandom/newgui/Bundle_ko.properties'
+          jar tf target/PokeRandoZX.jar | grep -q 'com/dabomstew/pkrandom/config/gen4_offsets.ini'
+          jar tf target/PokeRandoZX.jar | grep -q 'com/intellij/uiDesigner/core/GridLayoutManager.class'
+          javap -classpath target/PokeRandoZX.jar -p com.dabomstew.pkrandom.newgui.NewRandomizerGUI | grep -Fq '$$$setupUI$$$'
+      - name: Java 8 런타임 준비
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "8"
-      - name: Java 소스 컴파일 및 리소스 패키징
+      - name: 한국어 리소스 로딩 테스트
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p build/classes dist/PokeRandoKR
-          find src -name '*.java' -print > build/sources.txt
-          javac -encoding UTF-8 -source 8 -target 8 -d build/classes @build/sources.txt
-          (cd src && find . -type f ! -name '*.java' -exec cp --parents {} ../build/classes/ \;)
-          jar cfe build/PokeRandoZX.jar com.dabomstew.pkrandom.newgui.NewRandomizerGUI -C build/classes .
-          jar tf build/PokeRandoZX.jar | grep -q 'com/dabomstew/pkrandom/newgui/Bundle_ko.properties'
-          jar tf build/PokeRandoZX.jar | grep -q 'com/dabomstew/pkrandom/config/gen4_offsets.ini'
-          cp build/PokeRandoZX.jar dist/PokeRandoKR/
-          cp launcher/launcher_WINDOWS.bat launcher/launcher_MAC.command launcher/launcher_UNIX.sh dist/PokeRandoKR/
-          cp LICENSE.txt README.md docs/사용설명서.md dist/PokeRandoKR/
-          chmod +x dist/PokeRandoKR/launcher_MAC.command dist/PokeRandoKR/launcher_UNIX.sh
-          cd dist
-          zip -qr -UN=UTF8 PokeRandoKR.zip PokeRandoKR
-      - name: GUI 시작 스모크 테스트
+          cat > /tmp/BundleSmokeTest.java <<'EOF'
+          import java.util.Locale;
+          import java.util.ResourceBundle;
+          public class BundleSmokeTest {
+              public static void main(String[] args) {
+                  Locale.setDefault(new Locale("ko", "KR"));
+                  ResourceBundle b = ResourceBundle.getBundle("com/dabomstew/pkrandom/newgui/Bundle");
+                  String title = b.getString("GUI.windowTitle");
+                  if (!title.matches(".*[가-힣].*")) throw new AssertionError("Korean bundle not selected: " + title);
+                  System.out.println("한국어 리소스 로딩 성공: " + title);
+              }
+          }
+          EOF
+          javac -encoding UTF-8 -source 1.8 -target 1.8 -cp target/PokeRandoZX.jar /tmp/BundleSmokeTest.java
+          java -cp target/PokeRandoZX.jar:/tmp BundleSmokeTest
+      - name: GUI 시작 및 예외 검사
         shell: bash
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb
           set +e
-          timeout 15s xvfb-run -a java -Duser.language=ko -Duser.country=KR -jar build/PokeRandoZX.jar please-use-the-launcher
+          timeout 12s xvfb-run -a java -Duser.language=ko -Duser.country=KR -jar target/PokeRandoZX.jar please-use-the-launcher > /tmp/pokerando-gui.log 2>&1
           result=$?
           set -e
-          if [ "$result" -ne 124 ] && [ "$result" -ne 0 ]; then
-            echo "GUI 시작 테스트 실패: 종료 코드 $result"
-            exit "$result"
+          cat /tmp/pokerando-gui.log
+          if [ "$result" -ne 124 ]; then
+            echo "GUI가 제한 시간까지 실행되지 않았습니다. 종료 코드: $result"
+            exit 1
           fi
-          echo "GUI가 정상적으로 시작되어 테스트 시간 동안 실행되었습니다."
+          if grep -E 'Exception in thread|Exception:|Error:' /tmp/pokerando-gui.log; then
+            echo "GUI 시작 중 예외가 발생했습니다."
+            exit 1
+          fi
+          echo "GUI가 정상적으로 시작되어 12초 동안 실행되었습니다."
       - name: Windows용 실행 파일 묶음 업로드
         uses: actions/upload-artifact@v4
         with:
           name: PokeRandoKR-Windows
-          path: dist/PokeRandoKR.zip
+          path: |
+            target/PokeRandoZX.jar
+            launcher/launcher_WINDOWS.bat
+            launcher/launcher_MAC.command
+            launcher/launcher_UNIX.sh
+            LICENSE.txt
+            README.md
+            docs/사용설명서.md
           if-no-files-found: error
