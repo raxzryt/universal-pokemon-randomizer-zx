@@ -62,7 +62,7 @@ public class CustomNamesEditorDialog extends javax.swing.JDialog {
             populateNames(nicknamesText, cns.getPokemonNicknames());
         } catch (IOException ex) {
             java.awt.EventQueue.invokeLater(() -> JOptionPane.showMessageDialog(CustomNamesEditorDialog.this,
-                    "Your custom names file is for a different randomizer version or otherwise corrupt."));
+                    "사용자 지정 이름 파일이 다른 랜덤라이저 버전용이거나 손상되었습니다."));
         }
 
         // dialog if there's no custom names file yet
