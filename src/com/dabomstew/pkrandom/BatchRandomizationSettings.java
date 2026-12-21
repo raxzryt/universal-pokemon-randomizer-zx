@@ -38,7 +38,7 @@ public class BatchRandomizationSettings implements Cloneable {
 
     public BatchRandomizationSettings() {
         batchRandomizationEnabled = false;
-        generateLogFile = false;
+        generateLogFile = true;
         autoAdvanceStartingIndex = true;
         numberOfRandomizedROMs = 10;
         startingIndex = 0;
