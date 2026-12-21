@@ -686,8 +686,8 @@ public class Randomizer {
             gameName = gameName + " (" + romHandler.getGameUpdateVersion() + ")";
         }
         log.println("------------------------------------------------------------------");
-        log.println("랜덤화 완료: " + gameName + " completed.");
-        log.println("Time elapsed: " + (System.currentTimeMillis() - startTime) + "ms");
+        log.println("랜덤화 완료: " + gameName + " 생성 완료.");
+        log.println("소요 시간: " + (System.currentTimeMillis() - startTime) + "ms");
         log.println("난수 생성 횟수: " + RandomSource.callsSinceSeed());
         log.println("------------------------------------------------------------------");
         log.println();
