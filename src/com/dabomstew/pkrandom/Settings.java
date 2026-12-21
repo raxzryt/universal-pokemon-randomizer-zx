@@ -1374,6 +1374,25 @@ public class Settings {
         this.typesFollowMegaEvolutions = typesFollowMegaEvolutions;
     }
 
+    /**
+     * Applies the non-negotiable Korean Platinum profile constraints.
+     * Kept here so private enum setters remain encapsulated.
+     */
+    public void enforceKoreanPlatinumProfile() {
+        setTypesMod(TypesMod.UNCHANGED);
+        setEvolutionsMod(EvolutionsMod.UNCHANGED);
+        setChangeImpossibleEvolutions(false);
+        setMakeEvolutionsEasier(false);
+        setRemoveTimeBasedEvolutions(false);
+        setRandomizeMovePowers(true);
+        setRandomizeMoveAccuracies(false);
+        setRandomizeMovePPs(false);
+        setRandomizeMoveTypes(false);
+        setRandomizeMoveCategory(false);
+        setUpdateMoves(false);
+        setUpdateMovesLegacy(false);
+    }
+
     public EvolutionsMod getEvolutionsMod() {
         return evolutionsMod;
     }
