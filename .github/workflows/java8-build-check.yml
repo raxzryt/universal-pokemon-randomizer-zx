@@ -91,7 +91,7 @@ jobs:
           mkdir -p dist/PokeRandoKR
           cp target/PokeRandoZX.jar dist/PokeRandoKR/
           cp launcher/launcher_WINDOWS.bat launcher/launcher_MAC.command launcher/launcher_UNIX.sh dist/PokeRandoKR/
-          cp LICENSE.txt README.md docs/사용설명서.md dist/PokeRandoKR/
+          cp LICENSE.txt README.md README_KR.md docs/사용설명서.md dist/PokeRandoKR/
           chmod +x dist/PokeRandoKR/launcher_MAC.command dist/PokeRandoKR/launcher_UNIX.sh
       - name: Windows용 실행 패키지 업로드
         uses: actions/upload-artifact@v4
