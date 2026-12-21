@@ -83,6 +83,8 @@ def main():
         "Gen4Constants.Type_Plat",
         '"CPUK".equalsIgnoreCase(romEntry.romCode)',
         "evolution.extraInfo = 1",
+        "evolution.type.usesLevel()",
+        "pokemon.evolutionsFrom.size() == 1",
     ))
 
     randomizer = (ROOT / "src/com/dabomstew/pkrandom/Randomizer.java").read_text(encoding="utf-8")
