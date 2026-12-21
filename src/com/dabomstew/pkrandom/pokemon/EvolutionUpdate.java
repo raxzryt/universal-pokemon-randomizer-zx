@@ -61,9 +61,9 @@ public class EvolutionUpdate implements Comparable<EvolutionUpdate> {
             case HAPPINESS:
                 return String.format("%-15s -> %-15s (친밀도 조건)", fromName, toName);
             case LEVEL_ITEM_DAY:
-                return String.format("%-15s -> %-15s (아이템 %s을 지닌 상태로 낮에 레벨업)", fromName, toName, extraInfo);
+                return String.format("%-15s -> %-15s (진화 아이템 %s 소지 후 낮에 레벨업)", fromName, toName, extraInfo);
             case LEVEL_WITH_OTHER:
-                return String.format("%-15s -> %-15s (%s와 함께 있을 때 레벨업)", fromName, toName, extraInfo);
+                return String.format("%-15s -> %-15s (파티에 %s를 포함한 상태로 레벨업)", fromName, toName, extraInfo);
             default:
                 return "";
         }
