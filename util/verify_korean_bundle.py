@@ -76,6 +76,9 @@ def main():
         "fieldItemsMod = FieldItemsMod.RANDOM",
     ))
 
+    batch_settings = (ROOT / "src/com/dabomstew/pkrandom/BatchRandomizationSettings.java").read_text(encoding="utf-8")
+    require_contains("BatchRandomizationSettings.java", batch_settings, ("generateLogFile = true;",))
+
     gui = (ROOT / "src/com/dabomstew/pkrandom/newgui/NewRandomizerGUI.java").read_text(encoding="utf-8")
     require_contains("NewRandomizerGUI.java", gui, (
         "defaultSettings.tweakForRom(romHandler)",
