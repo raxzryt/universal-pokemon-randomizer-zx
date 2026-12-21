@@ -109,7 +109,7 @@ public class Randomizer {
 
         romHandler.setPokemonPool(settings);
 
-        if (settings.isLimitPokemon()) {
+        if (settings.isLimitPokemon() && !preserveKoreanPlatinumEvolutionGraph) {
             romHandler.removeEvosForPokemonPool();
         }
 
