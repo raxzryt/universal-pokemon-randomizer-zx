@@ -51,7 +51,7 @@ public class ROMFilter extends FileFilter {
 
     @Override
     public String getDescription() {
-        return "Nintendo GB(C/A)/(3)DS ROM File (*.gb,*.sgb,*.gbc,*.gba,*.nds,*.3ds,*.cci,*.cxi,*.cia,*.app)";
+        return "포켓몬 ROM 파일 (*.gb,*.sgb,*.gbc,*.gba,*.nds,*.3ds,*.cci,*.cxi,*.cia,*.app)";
     }
 
 }
