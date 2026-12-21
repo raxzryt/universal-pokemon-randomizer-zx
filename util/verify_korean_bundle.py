@@ -110,6 +110,8 @@ def main():
         "진화 시 습득: ",
         "교배 기술:",
         "한국판 플래티넘 전용 규칙",
+        "private void logKoreanPlatinumEvolutionRules(PrintStream log)",
+        "원본 타입        |체력|공격|방어|특공|특방|속도",
         "--포켓몬 종족값 및 타입--",
         "번호|이름",
         "|특성",
