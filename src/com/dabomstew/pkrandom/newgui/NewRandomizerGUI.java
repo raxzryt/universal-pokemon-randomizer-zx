@@ -1916,7 +1916,7 @@ public class NewRandomizerGUI {
             PrintStream ps = new PrintStream(new FileOutputStream(errlog));
             ps.println("랜덤라이저 버전: " + Version.VERSION_STRING);
             if (seedString != null) {
-                ps.println("Seed: " + seedString);
+                ps.println("시드: " + seedString);
             }
             if (settingsString != null) {
                 ps.println("설정 문자열: " + Version.VERSION + settingsString);
@@ -1926,8 +1926,8 @@ public class NewRandomizerGUI {
             System.setErr(ps);
             if (this.romHandler != null) {
                 try {
-                    ps.println("ROM: " + romHandler.getROMName());
-                    ps.println("Code: " + romHandler.getROMCode());
+                    ps.println("ROM 이름: " + romHandler.getROMName());
+                    ps.println("ROM 코드: " + romHandler.getROMCode());
                     ps.println("ROM 지원 수준: " + romHandler.getSupportLevel());
                     ps.println();
                 } catch (Exception ex2) {
