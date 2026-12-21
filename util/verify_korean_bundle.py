@@ -85,9 +85,14 @@ def main():
         "applyKoreanPlatinumLevelOneEvolutions",
         "Gen4Constants.Type_Plat",
         '"CPUK".equalsIgnoreCase(romEntry.romCode)',
+        "KoreanPlatinumEvolutionRules.apply(pokes)",
+    ))
+    evolution_rules = (ROOT / "src/com/dabomstew/pkrandom/romhandlers/KoreanPlatinumEvolutionRules.java").read_text(encoding="utf-8")
+    require_contains("KoreanPlatinumEvolutionRules.java", evolution_rules, (
         "evolution.extraInfo = 1",
         "evolution.type.usesLevel()",
         "pokemon.evolutionsFrom.size() == 1",
+        "pokemon.number == Species.nincada",
     ))
 
     randomizer = (ROOT / "src/com/dabomstew/pkrandom/Randomizer.java").read_text(encoding="utf-8")
