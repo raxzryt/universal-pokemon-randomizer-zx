@@ -56,6 +56,12 @@ jobs:
           EOF
           javac -encoding UTF-8 -source 1.8 -target 1.8 -cp target/PokeRandoZX.jar /tmp/BundleSmokeTest.java
           java -cp target/PokeRandoZX.jar:/tmp BundleSmokeTest
+      - name: 기본 랜덤화 프로필 검사
+        shell: bash
+        run: |
+          set -euo pipefail
+          javac -encoding UTF-8 -source 1.8 -target 1.8 -cp target/PokeRandoZX.jar util/DefaultSettingsSmokeTest.java
+          java -cp target/PokeRandoZX.jar:util DefaultSettingsSmokeTest
       - name: GUI 시작 및 예외 검사
         shell: bash
         run: |
