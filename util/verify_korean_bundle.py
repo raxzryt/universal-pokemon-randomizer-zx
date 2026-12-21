@@ -100,6 +100,7 @@ def main():
         "private boolean isKoreanPlatinumProfile()",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getTypesMod()",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getEvolutionsMod()",
+        "settings.isLimitPokemon() && !preserveKoreanPlatinumEvolutionGraph",
         "settings.isChangeImpossibleEvolutions() && !preserveKoreanPlatinumEvolutionGraph",
         "settings.isMakeEvolutionsEasier() && !preserveKoreanPlatinumEvolutionGraph",
         "settings.isRemoveTimeBasedEvolutions() && !preserveKoreanPlatinumEvolutionGraph",
