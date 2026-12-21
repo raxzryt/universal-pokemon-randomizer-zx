@@ -43,7 +43,7 @@ public class GameUpdateFilter extends FileFilter {
 
     @Override
     public String getDescription() {
-        return "Nintendo 3DS game update (*.cia)";
+        return "닌텐도 3DS 게임 업데이트 (*.cia)";
     }
 
 }
