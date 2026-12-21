@@ -100,7 +100,7 @@ public class BatchRandomizationSettingsDialog extends JDialog {
         startingIndexSpinner.setModel(startingIndexModel);
 
         chooseDirectoryButton.addActionListener(e -> {
-            int selectionResult = outputDirectoryFileChooser.showDialog(this, "Select");
+            int selectionResult = outputDirectoryFileChooser.showDialog(this, "선택");
             if (selectionResult == JFileChooser.APPROVE_OPTION) {
                 outputDirectoryFileChooser.setCurrentDirectory(outputDirectoryFileChooser.getSelectedFile());
                 outputDirectoryLabel.setText(outputDirectoryFileChooser.getSelectedFile().getAbsolutePath());
