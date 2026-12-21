@@ -3011,6 +3011,7 @@ public class NewRandomizerGUI {
             Settings defaultSettings = new Settings();
             defaultSettings.tweakForRom(romHandler);
             restoreStateFromSettings(defaultSettings);
+            enforceKoreanPlatinumLocks();
 
             if (romHandler instanceof AbstractDSRomHandler) {
                 ((AbstractDSRomHandler) romHandler).closeInnerRom();
@@ -3678,6 +3679,32 @@ public class NewRandomizerGUI {
             puBanBadItemsCheckBox.setEnabled(false);
             puBanBadItemsCheckBox.setSelected(false);
         }
+        enforceKoreanPlatinumLocks();
+    }
+
+    private void enforceKoreanPlatinumLocks() {
+        if (romHandler == null || !"CPUK".equalsIgnoreCase(romHandler.getROMCode())) {
+            return;
+        }
+
+        // Types and the original evolution graph are fixed for Korean Platinum.
+        ptUnchangedRadioButton.setSelected(true);
+        ptRandomFollowEvolutionsRadioButton.setEnabled(false);
+        ptRandomCompletelyRadioButton.setEnabled(false);
+        ptFollowMegaEvosCheckBox.setEnabled(false);
+        ptFollowMegaEvosCheckBox.setSelected(false);
+        ptIsDualTypeCheckBox.setEnabled(false);
+        ptIsDualTypeCheckBox.setSelected(false);
+
+        peUnchangedRadioButton.setSelected(true);
+        peRandomRadioButton.setEnabled(false);
+        peRandomEveryLevelRadioButton.setEnabled(false);
+        peChangeImpossibleEvosCheckBox.setEnabled(false);
+        peChangeImpossibleEvosCheckBox.setSelected(false);
+        peMakeEvolutionsEasierCheckBox.setEnabled(false);
+        peMakeEvolutionsEasierCheckBox.setSelected(false);
+        peRemoveTimeBasedEvolutionsCheckBox.setEnabled(false);
+        peRemoveTimeBasedEvolutionsCheckBox.setSelected(false);
     }
 
     private void initTweaksPanel() {
