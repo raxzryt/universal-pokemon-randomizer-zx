@@ -4047,7 +4047,7 @@ public class NewRandomizerGUI {
             launcherInput = firstCliArg;
             if (launcherInput.equals("please-use-the-launcher")) usedLauncher = true;
             SwingUtilities.invokeLater(() -> {
-                frame = new JFrame(bundle.getString("GUI.windowTitle"));
+                frame = new JFrame(ResourceBundle.getBundle("com.dabomstew.pkrandom.newgui.Bundle").getString("GUI.windowTitle"));
                 try {
                     String lafName = javax.swing.UIManager.getSystemLookAndFeelClassName();
                     // NEW: Only set Native LaF on windows.
