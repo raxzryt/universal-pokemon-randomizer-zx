@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the Korean ResourceBundle overlay and launcher locale settings."""
+"""Static checks for PokeRando KR localization and requested default profile."""
 from pathlib import Path
 import re
 import sys
@@ -25,21 +25,79 @@ def load(path):
 def decode_unicode_escapes(value):
     return re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), value)
 
+def require_contains(path, content, needles):
+    missing = [needle for needle in needles if needle not in content]
+    if missing:
+        raise ValueError(f"{path}: 필수 구현 누락: " + ", ".join(missing))
+
 def main():
     base = load(GUI / "Bundle.properties")
     ko = load(GUI / "Bundle_ko.properties")
     unknown = sorted(set(ko) - set(base))
     if unknown:
         raise ValueError("기본 번들에 없는 키: " + ", ".join(unknown))
-    non_korean = [k for k, v in ko.items() if v and v.strip() not in ("...", "…") and not re.search(r"[가-힣]", decode_unicode_escapes(v))]
+    duplicate_visible = [k for k in base if k.endswith((".text", ".title")) and k not in ko]
+    if duplicate_visible:
+        raise ValueError("화면 표시 문자열 미번역: " + ", ".join(duplicate_visible))
+    non_korean = [k for k, v in ko.items() if v and v.strip() not in ("...", "…")
+                  and not re.search(r"[가-힣]", decode_unicode_escapes(v))]
     if non_korean:
         raise ValueError("한글이 없는 번역: " + ", ".join(non_korean))
+
     for rel in ("launcher/launcher_WINDOWS.bat", "launcher/launcher_MAC.command", "launcher/launcher_UNIX.sh"):
         content = (ROOT / rel).read_text(encoding="utf-8")
-        if "-Duser.language=ko" not in content or "-Duser.country=KR" not in content:
-            raise ValueError(f"{rel}: 한국어 JVM 로케일 옵션 누락")
+        require_contains(rel, content, ("-Duser.language=ko", "-Duser.country=KR", "PokeRandoZX.jar"))
+
+    settings = (ROOT / "src/com/dabomstew/pkrandom/Settings.java").read_text(encoding="utf-8")
+    require_contains("Settings.java", settings, (
+        "baseStatisticsMod = BaseStatisticsMod.RANDOM",
+        "abilitiesMod = AbilitiesMod.RANDOMIZE",
+        "typesMod = TypesMod.UNCHANGED",
+        "randomizeMovePowers = true",
+        "movesetsMod = MovesetsMod.COMPLETELY_RANDOM",
+        "startWithGuaranteedMoves = true",
+        "guaranteedMoveCount = 4",
+        "trainersMod = TrainersMod.RANDOM",
+        "trainersLevelModified = true",
+        "trainersLevelModifier = 50",
+        "wildPokemonMod = WildPokemonMod.RANDOM",
+        "useMinimumCatchRate = true",
+        "minimumCatchRateLevel = 3",
+        "randomizeWildPokemonHeldItems = true",
+        "tmsMod = TMsMod.RANDOM",
+        "fieldItemsMod = FieldItemsMod.RANDOM",
+    ))
+
+    gui = (ROOT / "src/com/dabomstew/pkrandom/newgui/NewRandomizerGUI.java").read_text(encoding="utf-8")
+    require_contains("NewRandomizerGUI.java", gui, (
+        "defaultSettings.tweakForRom(romHandler)",
+        "restoreStateFromSettings(defaultSettings)",
+        "always save the detailed log",
+        "saveLogFile(filename, out)",
+    ))
+
+    gen4 = (ROOT / "src/com/dabomstew/pkrandom/romhandlers/Gen4RomHandler.java").read_text(encoding="utf-8")
+    require_contains("Gen4RomHandler.java", gen4, (
+        "applyKoreanPlatinumLevelOneEvolutions",
+        "Gen4Constants.Type_Plat",
+        '"CPUK".equalsIgnoreCase(romEntry.romCode)',
+        "evolution.extraInfo = 1",
+    ))
+
+    randomizer = (ROOT / "src/com/dabomstew/pkrandom/Randomizer.java").read_text(encoding="utf-8")
+    require_contains("Randomizer.java", randomizer, (
+        "private String koreanTypeName(Type type)",
+        "--포켓몬 종족값 및 타입--",
+        "번호|이름",
+        "|특성",
+        "private String koreanMoveCategory(MoveCategory category)",
+        "소요 시간:",
+        "난수 생성 횟수:",
+    ))
+
     print(f"통과: 기본 리소스 {len(base)}개, 한국어 번역 {len(ko)}개")
-    print(f"미번역 {len(base)-len(ko)}개는 기본 영어 리소스로 대체됩니다.")
+    print(f"모든 화면 텍스트/제목 {len(duplicate_visible)}개 번역 확인")
+    print("기본 랜덤화 프로필, 한국판 플래티넘 진화, 자동 로그 및 한글 로그 검사 통과")
 
 if __name__ == "__main__":
     try:
