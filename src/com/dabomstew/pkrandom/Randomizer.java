@@ -85,6 +85,8 @@ public class Randomizer {
             settings.setRandomizeMovePPs(false);
             settings.setRandomizeMoveTypes(false);
             settings.setRandomizeMoveCategory(false);
+            settings.setUpdateMoves(false);
+            settings.setUpdateMovesLegacy(false);
         }
 
         int checkValue = 0;
