@@ -51,7 +51,7 @@ public class PresetFileFilter extends FileFilter {
 
     @Override
     public String getDescription() {
-        return "Pokemon Randomizer Preset (*.rndp)";
+        return "포켓몬 랜덤라이저 프리셋 (*.rndp)";
     }
 
 }
