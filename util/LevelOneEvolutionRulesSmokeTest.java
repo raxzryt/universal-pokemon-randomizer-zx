@@ -1,7 +1,7 @@
 import com.dabomstew.pkrandom.pokemon.Evolution;
 import com.dabomstew.pkrandom.pokemon.EvolutionType;
 import com.dabomstew.pkrandom.pokemon.Pokemon;
-import com.dabomstew.pkrandom.pokemon.Species;
+import com.dabomstew.pkrandom.constants.Species;
 import com.dabomstew.pkrandom.romhandlers.KoreanPlatinumEvolutionRules;
 
 public final class LevelOneEvolutionRulesSmokeTest {
