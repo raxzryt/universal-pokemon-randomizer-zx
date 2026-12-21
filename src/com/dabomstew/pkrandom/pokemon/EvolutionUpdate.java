@@ -51,17 +51,17 @@ public class EvolutionUpdate implements Comparable<EvolutionUpdate> {
         switch (type) {
             case LEVEL:
                 if (condensed) {
-                    return String.format("%-15s 진화 조건: %s최소 레벨 %s에서 %s",
-                            fromName, additional ? "추가로 " : "", extraInfo, toName);
+                    return String.format("%-15s%s%-15s (최소 레벨 %s에서 진화)",
+                            fromName, additional ? "도 " : " ", toName, extraInfo);
                 } else {
                     return String.format("%-15s -> %-15s (레벨 %s)", fromName, toName, extraInfo);
                 }
             case STONE:
                 return String.format("%-15s -> %-15s (진화 아이템: %s)", fromName, toName, extraInfo);
             case HAPPINESS:
-                return String.format("%-15s -> %-15s (친밀도 상승)", fromName, toName);
+                return String.format("%-15s -> %-15s (친밀도 조건)", fromName, toName);
             case LEVEL_ITEM_DAY:
-                return String.format("%-15s -> %-15s (아이템을 지닌 상태로 낮에 레벨업)", fromName, toName);
+                return String.format("%-15s -> %-15s (아이템 %s을 지닌 상태로 낮에 레벨업)", fromName, toName, extraInfo);
             case LEVEL_WITH_OTHER:
                 return String.format("%-15s -> %-15s (%s와 함께 있을 때 레벨업)", fromName, toName, extraInfo);
             default:
