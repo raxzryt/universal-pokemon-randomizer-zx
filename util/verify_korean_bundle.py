@@ -73,6 +73,9 @@ def main():
     require_contains("NewRandomizerGUI.java", gui, (
         "defaultSettings.tweakForRom(romHandler)",
         "restoreStateFromSettings(defaultSettings)",
+        "enforceKoreanPlatinumLocks()",
+        "ptRandomCompletelyRadioButton.setEnabled(false)",
+        "peRandomRadioButton.setEnabled(false)",
         "always save the detailed log",
         "saveLogFile(filename, out)",
     ))
@@ -89,6 +92,12 @@ def main():
 
     randomizer = (ROOT / "src/com/dabomstew/pkrandom/Randomizer.java").read_text(encoding="utf-8")
     require_contains("Randomizer.java", randomizer, (
+        "private boolean isKoreanPlatinumProfile()",
+        "!preserveKoreanPlatinumEvolutionGraph && settings.getTypesMod()",
+        "!preserveKoreanPlatinumEvolutionGraph && settings.getEvolutionsMod()",
+        "settings.isChangeImpossibleEvolutions() && !preserveKoreanPlatinumEvolutionGraph",
+        "settings.isMakeEvolutionsEasier() && !preserveKoreanPlatinumEvolutionGraph",
+        "settings.isRemoveTimeBasedEvolutions() && !preserveKoreanPlatinumEvolutionGraph",
         "private String koreanTypeName(Type type)",
         "--포켓몬 종족값 및 타입--",
         "번호|이름",
