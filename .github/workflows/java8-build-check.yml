@@ -62,6 +62,8 @@ jobs:
           set -euo pipefail
           javac -encoding UTF-8 -source 1.8 -target 1.8 -cp target/PokeRandoZX.jar util/DefaultSettingsSmokeTest.java
           java -cp target/PokeRandoZX.jar:util DefaultSettingsSmokeTest
+          javac -encoding UTF-8 -source 1.8 -target 1.8 -cp target/PokeRandoZX.jar util/LevelOneEvolutionRulesSmokeTest.java
+          java -cp target/PokeRandoZX.jar:util LevelOneEvolutionRulesSmokeTest
       - name: GUI 시작 및 예외 검사
         shell: bash
         run: |
