@@ -4215,7 +4215,7 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
      */
     private void applyKoreanPlatinumLevelOneEvolutions() {
         if (romEntry.romType != Gen4Constants.Type_Plat
-                || !romEntry.getString("Game").equalsIgnoreCase("CPUK")) {
+                || !"CPUK".equalsIgnoreCase(romEntry.romCode)) {
             return;
         }
 
