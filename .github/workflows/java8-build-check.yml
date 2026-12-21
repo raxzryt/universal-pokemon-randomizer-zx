@@ -36,7 +36,7 @@ jobs:
           cp LICENSE.txt README.md docs/사용설명서.md dist/PokeRandoKR/
           chmod +x dist/PokeRandoKR/launcher_MAC.command dist/PokeRandoKR/launcher_UNIX.sh
           cd dist
-          zip -qr PokeRandoKR.zip PokeRandoKR
+          zip -qr -UN=UTF8 PokeRandoKR.zip PokeRandoKR
       - name: GUI 시작 스모크 테스트
         shell: bash
         run: |
