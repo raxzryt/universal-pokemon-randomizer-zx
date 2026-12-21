@@ -64,16 +64,24 @@ public class Randomizer {
         return randomize(filename, log, seed);
     }
 
+    private boolean isKoreanPlatinumProfile() {
+        return "CPUK".equalsIgnoreCase(romHandler.getROMCode());
+    }
+
     public int randomize(final String filename, final PrintStream log, long seed) {
 
         final long startTime = System.currentTimeMillis();
         RandomSource.seed(seed);
+        final boolean preserveKoreanPlatinumEvolutionGraph = isKoreanPlatinumProfile();
 
         int checkValue = 0;
 
         log.println("랜덤라이저 버전: " + Version.VERSION_STRING);
         log.println("랜덤 시드: " + seed);
         log.println("설정 문자열: " + Version.VERSION + settings.toString());
+        if (preserveKoreanPlatinumEvolutionGraph) {
+            log.println("한국판 플래티넘 전용 규칙: 타입 원본 유지, 진화 대상·분기 유지, 레벨 기반 진화 조건 1");
+        }
         log.println();
 
         // All possible changes that can be logged
@@ -161,7 +169,7 @@ public class Randomizer {
         }
 
         // Pokemon Types
-        if (settings.getTypesMod() != Settings.TypesMod.UNCHANGED) {
+        if (!preserveKoreanPlatinumEvolutionGraph && settings.getTypesMod() != Settings.TypesMod.UNCHANGED) {
             romHandler.randomizePokemonTypes(settings);
             pokemonTraitsChanged = true;
         }
@@ -175,10 +183,10 @@ public class Randomizer {
         // Random Evos
         // Applied after type to pick new evos based on new types.
 
-        if (settings.getEvolutionsMod() == Settings.EvolutionsMod.RANDOM) {
+        if (!preserveKoreanPlatinumEvolutionGraph && settings.getEvolutionsMod() == Settings.EvolutionsMod.RANDOM) {
             romHandler.randomizeEvolutions(settings);
             evolutionsChanged = true;
-        } else if (settings.getEvolutionsMod() == Settings.EvolutionsMod.RANDOM_EVERY_LEVEL) {
+        } else if (!preserveKoreanPlatinumEvolutionGraph && settings.getEvolutionsMod() == Settings.EvolutionsMod.RANDOM_EVERY_LEVEL) {
             romHandler.randomizeEvolutionsEveryLevel(settings);
             evolutionsChanged = true;
         }
