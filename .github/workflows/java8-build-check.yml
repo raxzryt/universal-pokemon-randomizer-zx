@@ -93,11 +93,9 @@ jobs:
           cp launcher/launcher_WINDOWS.bat launcher/launcher_MAC.command launcher/launcher_UNIX.sh dist/PokeRandoKR/
           cp LICENSE.txt README.md docs/사용설명서.md dist/PokeRandoKR/
           chmod +x dist/PokeRandoKR/launcher_MAC.command dist/PokeRandoKR/launcher_UNIX.sh
-          cd dist
-          zip -qr -UN=UTF8 PokeRandoKR.zip PokeRandoKR
       - name: Windows용 실행 패키지 업로드
         uses: actions/upload-artifact@v4
         with:
           name: PokeRandoKR-Windows
-          path: dist/PokeRandoKR.zip
+          path: dist/PokeRandoKR/
           if-no-files-found: error
