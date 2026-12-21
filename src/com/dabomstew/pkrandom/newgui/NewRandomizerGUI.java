@@ -1214,7 +1214,7 @@ public class NewRandomizerGUI {
             saveType = SaveType.DIRECTORY;
         } else if (romHandler.generationOfPokemon() == 6 || romHandler.generationOfPokemon() == 7) {
             Object[] options3DS = {"CXI", "LayeredFS"};
-            String question = "Would you like to output your 3DS game as a CXI file or as a LayeredFS directory?";
+            String question = "3DS 게임을 CXI 파일로 저장할까요, 아니면 LayeredFS 폴더로 저장할까요?";
             JLabel label = new JLabel("<html><a href=\"https://github.com/Ajarmar/universal-pokemon-randomizer-zx/wiki/Randomizing-the-3DS-games#changes-to-saving-a-rom-when-working-with-3ds-games\">" + bundle.getString("GUI.moreInformationLink") + "</a>");
             label.addMouseListener(new MouseAdapter() {
                 @Override
@@ -1231,7 +1231,7 @@ public class NewRandomizerGUI {
             Object[] messages = {question,label};
             int returnVal3DS = JOptionPane.showOptionDialog(frame,
                     messages,
-                    "3DS Output Choice",
+                    "3DS 저장 형식 선택",
                     JOptionPane.YES_NO_OPTION,
                     JOptionPane.QUESTION_MESSAGE,
                     null,
@@ -1306,7 +1306,7 @@ public class NewRandomizerGUI {
 
         if (romHandler == null) return;
 
-        String currentSettingsString = "Current Settings String:";
+        String currentSettingsString = "현재 설정 문자열:";
         JTextField currentSettingsStringField = new JTextField();
         currentSettingsStringField.setEditable(false);
         try {
@@ -1316,14 +1316,14 @@ public class NewRandomizerGUI {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        String loadSettingsString = "Load Settings String:";
+        String loadSettingsString = "불러올 설정 문자열:";
         JTextField loadSettingsStringField = new JTextField();
         Object[] messages = {currentSettingsString,currentSettingsStringField,loadSettingsString,loadSettingsStringField};
         Object[] options = {"Load","Cancel"};
         int choice = JOptionPane.showOptionDialog(
                 frame,
                 messages,
-                "Get/Load Settings String",
+                "설정 문자열 확인/불러오기",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.QUESTION_MESSAGE,
                 null,
@@ -1914,21 +1914,21 @@ public class NewRandomizerGUI {
         try {
             String errlog = "error_" + ft.format(now) + ".txt";
             PrintStream ps = new PrintStream(new FileOutputStream(errlog));
-            ps.println("Randomizer Version: " + Version.VERSION_STRING);
+            ps.println("랜덤라이저 버전: " + Version.VERSION_STRING);
             if (seedString != null) {
                 ps.println("Seed: " + seedString);
             }
             if (settingsString != null) {
-                ps.println("Settings String: " + Version.VERSION + settingsString);
+                ps.println("설정 문자열: " + Version.VERSION + settingsString);
             }
-            ps.println("Java Version: " + System.getProperty("java.version") + ", " + System.getProperty("java.vm.name"));
+            ps.println("Java 버전: " + System.getProperty("java.version") + ", " + System.getProperty("java.vm.name"));
             PrintStream e1 = System.err;
             System.setErr(ps);
             if (this.romHandler != null) {
                 try {
                     ps.println("ROM: " + romHandler.getROMName());
                     ps.println("Code: " + romHandler.getROMCode());
-                    ps.println("Reported Support Level: " + romHandler.getSupportLevel());
+                    ps.println("ROM 지원 수준: " + romHandler.getSupportLevel());
                     ps.println();
                 } catch (Exception ex2) {
                     // Do nothing, just don't fail
@@ -1936,7 +1936,7 @@ public class NewRandomizerGUI {
             }
             ex.printStackTrace();
             ps.println();
-            ps.println("--ROM Diagnostics--");
+            ps.println("--ROM 진단 정보--");
             if (!romHandler.isRomValid()) {
                 ps.println(bundle.getString("Log.InvalidRomLoaded"));
             }
@@ -3737,7 +3737,7 @@ public class NewRandomizerGUI {
 
     private void makeTweaksLayout(List<JCheckBox> tweaks) {
         liveTweaksPanel = new JPanel(new GridBagLayout());
-        TitledBorder border = BorderFactory.createTitledBorder("Misc. Tweaks");
+        TitledBorder border = BorderFactory.createTitledBorder("기타 변경 사항");
         border.setTitleFont(border.getTitleFont().deriveFont(Font.BOLD));
         liveTweaksPanel.setBorder(border);
 
@@ -4047,7 +4047,7 @@ public class NewRandomizerGUI {
             launcherInput = firstCliArg;
             if (launcherInput.equals("please-use-the-launcher")) usedLauncher = true;
             SwingUtilities.invokeLater(() -> {
-                frame = new JFrame("NewRandomizerGUI");
+                frame = new JFrame(bundle.getString("GUI.windowTitle"));
                 try {
                     String lafName = javax.swing.UIManager.getSystemLookAndFeelClassName();
                     // NEW: Only set Native LaF on windows.
