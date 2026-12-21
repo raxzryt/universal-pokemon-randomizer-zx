@@ -193,7 +193,7 @@ public class PresetMakeDialog extends javax.swing.JDialog {
                 byte[] customnames = readFile(FileFunctions.openConfig(SysConstants.customNamesFile));
                 dos.write(customnames);
                 dos.close();
-                JOptionPane.showMessageDialog(this, "Preset file saved to\n" + fh.getAbsolutePath());
+                JOptionPane.showMessageDialog(this, "프리셋 파일을 저장했습니다.\n" + fh.getAbsolutePath());
             } catch (IOException ex) {
                 JOptionPane.showMessageDialog(this, "프리셋 파일을 저장하지 못했습니다.");
             }
