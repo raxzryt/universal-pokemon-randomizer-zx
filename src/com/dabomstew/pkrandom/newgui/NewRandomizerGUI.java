@@ -3006,6 +3006,12 @@ public class NewRandomizerGUI {
 
             gameMascotLabel.setIcon(makeMascotIcon());
 
+            // PokeRando KR: apply custom defaults after ROM-specific controls are configured.
+            // Existing settings files loaded by the user continue to override these defaults.
+            Settings defaultSettings = new Settings();
+            defaultSettings.tweakForRom(romHandler);
+            restoreStateFromSettings(defaultSettings);
+
             if (romHandler instanceof AbstractDSRomHandler) {
                 ((AbstractDSRomHandler) romHandler).closeInnerRom();
             } else if (romHandler instanceof Abstract3DSRomHandler) {
