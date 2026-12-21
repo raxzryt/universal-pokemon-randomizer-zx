@@ -52,20 +52,20 @@ public class EvolutionUpdate implements Comparable<EvolutionUpdate> {
             case LEVEL:
                 if (condensed) {
                     String formatLength = this.additional ? "%-15s" : "%-20s";
-                    return String.format("%-15s now%s evolves into " + formatLength + " at minimum level %s",
-                            fromName, additional ? " also" : "", toName, extraInfo);
+                    return String.format("%-15s 진화 조건: %s최소 레벨 %s에서 %s",
+                            fromName, additional ? "추가로 " : "", extraInfo, toName);
                 } else {
-                    return String.format("%-15s -> %-15s at level %s", fromName, toName, extraInfo);
+                    return String.format("%-15s -> %-15s (레벨 %s)", fromName, toName, extraInfo);
                 }
             case STONE:
-                return String.format("%-15s -> %-15s using a %s", fromName, toName, extraInfo);
+                return String.format("%-15s -> %-15s (진화 아이템: %s)", fromName, toName, extraInfo);
             case HAPPINESS:
-                return String.format("%-15s -> %-15s by reaching high happiness", fromName, toName);
+                return String.format("%-15s -> %-15s (친밀도 상승)", fromName, toName);
             case LEVEL_ITEM_DAY:
-                return String.format("%-15s -> %-15s by leveling up holding %s", fromName, toName, extraInfo);
+                return String.format("%-15s -> %-15s (아이템을 지닌 상태로 낮에 레벨업)", fromName, toName);
             case LEVEL_WITH_OTHER:
-                return String.format("%-15s -> %-15s by leveling up with %s in the party", fromName, toName, extraInfo);
-             default:
+                return String.format("%-15s -> %-15s (%s와 함께 있을 때 레벨업)", fromName, toName, extraInfo);
+            default:
                 return "";
         }
     }
