@@ -64,6 +64,8 @@ public final class LevelOneEvolutionRulesSmokeTest {
                 "attack split selector or level threshold changed incorrectly");
         check(defenseBranch.type == EvolutionType.LEVEL_DEFENSE_HIGHER && defenseBranch.extraInfo == 1,
                 "defense split selector or level threshold changed incorrectly");
+        check(attackBranch.to == splitA && defenseBranch.to == splitB,
+                "split evolution target species changed");
         check(itemDayBranch.type == EvolutionType.LEVEL_ITEM_DAY && itemDayBranch.extraInfo == 123,
                 "item/day branch selector was not preserved");
         check(stoneBranch.type == EvolutionType.STONE && stoneBranch.extraInfo == 84,
@@ -71,8 +73,10 @@ public final class LevelOneEvolutionRulesSmokeTest {
         check(nincadaMain.type == EvolutionType.LEVEL && nincadaMain.extraInfo == 1
                         && nincadaExtra.type == EvolutionType.LEVEL_IS_EXTRA,
                 "Nincada's level threshold or Shedinja special evolution was modified");
+        check(nincadaMain.to == ninjask && nincadaExtra.to == shedinja,
+                "Nincada/Ninjask/Shedinja target species changed");
         check(extraEvolution.type == EvolutionType.LEVEL_CREATE_EXTRA && extraEvolution.extraInfo == 20,
                 "extra evolution method was modified");
-        System.out.println("진화 규칙 8개 검증 성공");
+        System.out.println("진화 규칙 10개 검증 성공");
     }
 }
