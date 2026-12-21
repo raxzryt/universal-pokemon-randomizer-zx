@@ -177,7 +177,7 @@ public class PresetLoadDialog extends JDialog {
             // tell them which older version to use to load this preset
             // this should be the newest version that used that value
             // for the constant PRESET_FILE_VERSION
-            String versionWanted = Version.oldVersions.getOrDefault(presetVN,"Unknown");
+            String versionWanted = Version.oldVersions.getOrDefault(presetVN,"알 수 없음");
             JOptionPane.showMessageDialog(this,
                     String.format(bundle.getString("PresetLoadDialog.olderVersionRequired"), versionWanted));
         }
