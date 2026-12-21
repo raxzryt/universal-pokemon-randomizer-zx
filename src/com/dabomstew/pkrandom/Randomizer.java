@@ -4,24 +4,24 @@ package com.dabomstew.pkrandom;
 /*--  Randomizer.java - Can randomize a file based on settings.             --*/
 /*--                    Output varies by seed.                              --*/
 /*--                                                                        --*/
-/*--  Part of "Universal Pokemon Randomizer ZX" by UPR-ZX team          --*/
+/*--  Part of "Universal Pokemon Randomizer ZX" by the UPR-ZX team          --*/
 /*--  Originally part of "Universal Pokemon Randomizer" by Dabomstew        --*/
-/*--  Pokemon and any associated names and like are                     --*/
+/*--  Pokemon and any associated names and the like are                     --*/
 /*--  trademark and (C) Nintendo 1996-2020.                                 --*/
 /*--                                                                        --*/
-/*--  The custom code written here is licensed under terms of GPL:  --*/
+/*--  The custom code written here is licensed under the terms of the GPL:  --*/
 /*--                                                                        --*/
 /*--  This program is free software: you can redistribute it and/or modify  --*/
-/*--  it under terms of GNU General Public License as published by  --*/
-/*--  Free Software Foundation, either version 3 of License, or     --*/
+/*--  it under the terms of the GNU General Public License as published by  --*/
+/*--  the Free Software Foundation, either version 3 of the License, or     --*/
 /*--  (at your option) any later version.                                   --*/
 /*--                                                                        --*/
-/*--  This program is distributed in hope that it will be useful,       --*/
-/*--  but WITHOUT ANY WARRANTY; without even implied warranty of        --*/
-/*--  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See          --*/
+/*--  This program is distributed in the hope that it will be useful,       --*/
+/*--  but WITHOUT ANY WARRANTY; without even the implied warranty of        --*/
+/*--  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the          --*/
 /*--  GNU General Public License for more details.                          --*/
 /*--                                                                        --*/
-/*--  You should have received a copy of GNU General Public License     --*/
+/*--  You should have received a copy of the GNU General Public License     --*/
 /*--  along with this program. If not, see <http://www.gnu.org/licenses/>.  --*/
 /*----------------------------------------------------------------------------*/
 
@@ -96,7 +96,7 @@ public class Randomizer {
         boolean shopsChanged = false;
 
         // Limit Pokemon
-        // 1. Set Pokemon pool according을(를) limits (or lack thereof)
+        // 1. Set Pokemon pool according to limits (or lack thereof)
         // 2. If limited, remove evolutions that are outside of pool
 
         romHandler.setPokemonPool(settings);
@@ -106,7 +106,7 @@ public class Randomizer {
         }
 
         // Move updates & data changes
-        // 1. Update moves을(를) a future generation
+        // 1. Update moves to a future generation
         // 2. Randomize move stats
 
         if (settings.isUpdateMoves()) {
@@ -149,7 +149,7 @@ public class Randomizer {
             romHandler.applyMiscTweaks(settings);
         }
 
-        // Update base stats을(를) a future generation
+        // Update base stats to a future generation
         if (settings.isUpdateBaseStats()) {
             romHandler.updatePokemonStats(settings);
             pokemonTraitsChanged = true;
@@ -173,7 +173,7 @@ public class Randomizer {
         }
 
         // Random Evos
-        // Applied after type을(를) pick new evos based on new types.
+        // Applied after type to pick new evos based on new types.
 
         if (settings.getEvolutionsMod() == Settings.EvolutionsMod.RANDOM) {
             romHandler.randomizeEvolutions(settings);
@@ -257,7 +257,7 @@ public class Randomizer {
         }
 
         // Starter Pokemon
-        // Applied after type을(를) update strings correctly based on new types
+        // Applied after type to update strings correctly based on new types
         switch(settings.getStartersMod()) {
             case CUSTOM:
                 romHandler.customStarters(settings);
@@ -693,7 +693,7 @@ public class Randomizer {
         log.println();
 
         // Diagnostics
-        log.println("--롬 진단 정보--");
+        log.println("--ROM 진단 정보--");
         if (!romHandler.isRomValid()) {
             log.println(bundle.getString("Log.InvalidRomLoaded"));
         }
@@ -734,7 +734,7 @@ public class Randomizer {
         for (int i = 0; i < size; i++) {
             IngameTrade oldT = oldTrades.get(i);
             IngameTrade newT = newTrades.get(i);
-            log.printf("Trade %-11s -> %-11s %-11s        ->      %-11s -> %-15s %s" + NEWLINE,
+            log.printf("교환 %-11s -> %-11s %-11s        ->      %-11s -> %-15s %s" + NEWLINE,
                     oldT.requestedPokemon != null ? oldT.requestedPokemon.fullName() : "Any",
                     oldT.nickname, oldT.givenPokemon.fullName(),
                     newT.requestedPokemon != null ? newT.requestedPokemon.fullName() : "Any",
@@ -819,7 +819,7 @@ public class Randomizer {
     }
 
     private void logMoveUpdates(PrintStream log) {
-        log.println("--기술 데이터 업데이트--");
+        log.println("--기술 데이터 변경--");
         List<Move> moves = romHandler.getMoves();
         Map<Integer, boolean[]> moveUpdates = romHandler.getMoveUpdates();
         for (int moveID : moveUpdates.keySet()) {
@@ -923,7 +923,7 @@ public class Randomizer {
         // Log base stats & types
         log.println("--포켓몬 종족값 및 타입--");
         if (romHandler instanceof Gen1RomHandler) {
-            log.println("번호|이름      |타입             |  HP|공격|방어|스피드|특수");
+            log.println("번호|이름      |타입             |체력|공격|방어|속도|특수");
             for (Pokemon pkmn : allPokes) {
                 if (pkmn != null) {
                     String typeString = koreanTypeName(pkmn.primaryType);
@@ -965,9 +965,9 @@ public class Randomizer {
             for (Pokemon pkmn : allPokes) {
                 if (pkmn != null && !pkmn.actuallyCosmetic) {
                     i++;
-                    String typeString = pkmn.primaryType == null ? "???" : pkmn.primaryType.toString();
+                    String typeString = koreanTypeName(pkmn.primaryType);
                     if (pkmn.secondaryType != null) {
-                        typeString += "/" + pkmn.secondaryType.toString();
+                        typeString += "/" + koreanTypeName(pkmn.secondaryType);
                     }
                     log.printf("%3d|" + nameSpFormat + "|%-17s|%4d|%4d|%4d|%4d|%4d|%4d", i, pkmn.fullName(), typeString,
                             pkmn.hp, pkmn.attack, pkmn.defense, pkmn.spatk, pkmn.spdef, pkmn.speed);
@@ -1102,7 +1102,7 @@ public class Randomizer {
         List<Pokemon> starters = romHandler.getPickedStarters();
         int i = 1;
         for (Pokemon starter: starters) {
-            log.println("스타팅 포켓몬 " + i + "을(를) " + starter.fullName());
+            log.println("스타팅 포켓몬 " + i + ": " + starter.fullName());
             i++;
         }
         log.println();
@@ -1117,11 +1117,11 @@ public class Randomizer {
         int idx = 0;
         for (EncounterSet es : encounters) {
             idx++;
-            log.print("Set #" + idx + " ");
+            log.print("출현 그룹 #" + idx + " ");
             if (es.displayName != null) {
                 log.print("- " + es.displayName + " ");
             }
-            log.print("(rate=" + es.rate + ")");
+            log.print("(출현률: " + es.rate + ")");
             log.println();
             for (Encounter e : es.encounters) {
                 StringBuilder sb = new StringBuilder();
@@ -1129,23 +1129,23 @@ public class Randomizer {
                     String stringToAppend;
                     switch (e.sosType) {
                         case RAIN:
-                            stringToAppend = "Rain SOS: ";
+                            stringToAppend = "비 SOS: ";
                             break;
                         case HAIL:
-                            stringToAppend = "Hail SOS: ";
+                            stringToAppend = "싸라기눈 SOS: ";
                             break;
                         case SAND:
-                            stringToAppend = "Sand SOS: ";
+                            stringToAppend = "모래바람 SOS: ";
                             break;
                         default:
-                            stringToAppend = "  SOS: ";
+                            stringToAppend = "도움 요청 SOS: ";
                             break;
                     }
                     sb.append(stringToAppend);
                 }
-                sb.append(e.pokemon.fullName()).append(" Lv");
+                sb.append(e.pokemon.fullName()).append(" 레벨 ");
                 if (e.maxLevel > 0 && e.maxLevel != e.level) {
-                    sb.append("s ").append(e.level).append("-").append(e.maxLevel);
+                    sb.append("~").append(e.maxLevel).append(" (시작 레벨 ").append(e.level).append(")");
                 } else {
                     sb.append(e.level);
                 }
@@ -1155,7 +1155,7 @@ public class Randomizer {
                 if (romHandler instanceof Gen1RomHandler) {
                     sb2.append(String.format("HP %-3d ATK %-3d DEF %-3d SPECIAL %-3d SPEED %-3d", e.pokemon.hp, e.pokemon.attack, e.pokemon.defense, e.pokemon.special, e.pokemon.speed));
                 } else {
-                    sb2.append(String.format("HP %-3d ATK %-3d DEF %-3d SPATK %-3d SPDEF %-3d SPEED %-3d", e.pokemon.hp, e.pokemon.attack, e.pokemon.defense, e.pokemon.spatk, e.pokemon.spdef, e.pokemon.speed));
+                    sb2.append(String.format("체력 %-3d 공격 %-3d 방어 %-3d 특공 %-3d 특방 %-3d 속도 %-3d", e.pokemon.hp, e.pokemon.attack, e.pokemon.defense, e.pokemon.spatk, e.pokemon.spdef, e.pokemon.speed));
                 }
                 log.print(sb2);
                 log.println();
@@ -1163,6 +1163,10 @@ public class Randomizer {
             log.println();
         }
         log.println();
+    }
+
+    private String koreanTrainerPokemonString(TrainerPokemon pokemon, String[] itemNames) {
+        return String.format(pokemon.toString(), itemNames[pokemon.heldItem]).replace(" Lv", " 레벨 ");
     }
 
     private void maybeLogTrainerChanges(final PrintStream log, List<String> originalTrainerNames, boolean trainerNamesChanged, boolean logTrainerMovesets) {
@@ -1193,7 +1197,7 @@ public class Randomizer {
                 log.println();
                 for (TrainerPokemon tpk : t.pokemon) {
                     List<Move> moves = romHandler.getMoves();
-                    log.printf(tpk.toString(), itemNames[tpk.heldItem]);
+                    log.print(koreanTrainerPokemonString(tpk, itemNames));
                     log.print(", 특성: " + romHandler.abilityName(romHandler.getAbilityForTrainerPokemon(tpk)));
                     log.print(" - ");
                     boolean first = true;
@@ -1329,7 +1333,7 @@ public class Randomizer {
         for (int levelRange = 0; levelRange < 10; levelRange++) {
             int startingLevel = (levelRange * 10) + 1;
             int endingLevel = (levelRange + 1) * 10;
-            log.printf("Level %s-%s", startingLevel, endingLevel);
+            log.printf("레벨 %s~%s", startingLevel, endingLevel);
             log.println();
             TreeMap<Integer, List<String>> itemListPerProbability = new TreeMap<>();
             for (PickupItem pickupItem : pickupItems) {
