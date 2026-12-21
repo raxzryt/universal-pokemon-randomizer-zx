@@ -87,6 +87,7 @@ def main():
         "setRandomizeMoveTypes(false)",
         "setRandomizeMoveCategory(false)",
         "setUpdateMoves(false)",
+        "setUpdateMovesLegacy(false)",
     ))
 
     batch_settings = (ROOT / "src/com/dabomstew/pkrandom/BatchRandomizationSettings.java").read_text(encoding="utf-8")
@@ -154,13 +155,6 @@ def main():
         "private boolean isKoreanPlatinumProfile()",
         "settings.enforceKoreanPlatinumProfile()",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getTypesMod()",
-        "settings.setRandomizeMovePowers(true)",
-        "settings.setRandomizeMoveAccuracies(false)",
-        "settings.setRandomizeMovePPs(false)",
-        "settings.setRandomizeMoveTypes(false)",
-        "settings.setRandomizeMoveCategory(false)",
-        "settings.setUpdateMoves(false)",
-        "settings.setUpdateMovesLegacy(false)",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getEvolutionsMod()",
         "settings.isLimitPokemon() && !preserveKoreanPlatinumEvolutionGraph",
         "settings.isChangeImpossibleEvolutions() && !preserveKoreanPlatinumEvolutionGraph",
