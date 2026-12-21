@@ -230,28 +230,28 @@ public class Randomizer {
         }
 
         // Trade evolutions removal
-        if (settings.isChangeImpossibleEvolutions()) {
+        if (settings.isChangeImpossibleEvolutions() && !preserveKoreanPlatinumEvolutionGraph) {
             romHandler.removeImpossibleEvolutions(settings);
         }
 
         // Easier evolutions
-        if (settings.isMakeEvolutionsEasier()) {
+        if (settings.isMakeEvolutionsEasier() && !preserveKoreanPlatinumEvolutionGraph) {
             romHandler.condenseLevelEvolutions(40, 30);
             romHandler.makeEvolutionsEasier(settings);
         }
 
         // Remove time-based evolutions
-        if (settings.isRemoveTimeBasedEvolutions()) {
+        if (settings.isRemoveTimeBasedEvolutions() && !preserveKoreanPlatinumEvolutionGraph) {
             romHandler.removeTimeBasedEvolutions();
         }
 
         // Log everything afterwards, so that "impossible evolutions" can account for "easier evolutions"
-        if (settings.isChangeImpossibleEvolutions()) {
+        if (settings.isChangeImpossibleEvolutions() && !preserveKoreanPlatinumEvolutionGraph) {
             log.println("--진화 불가능 조건 변경--");
             logUpdatedEvolutions(log, romHandler.getImpossibleEvoUpdates(), romHandler.getEasierEvoUpdates());
         }
 
-        if (settings.isMakeEvolutionsEasier()) {
+        if (settings.isMakeEvolutionsEasier() && !preserveKoreanPlatinumEvolutionGraph) {
             log.println("--진화 조건 완화--");
             if (!(romHandler instanceof Gen1RomHandler)) {
                 log.println("친밀도 진화 기준이 220에서 160으로 변경되었습니다.");
@@ -259,7 +259,7 @@ public class Randomizer {
             logUpdatedEvolutions(log, romHandler.getEasierEvoUpdates(), null);
         }
 
-        if (settings.isRemoveTimeBasedEvolutions()) {
+        if (settings.isRemoveTimeBasedEvolutions() && !preserveKoreanPlatinumEvolutionGraph) {
             log.println("--시간대 진화 제거--");
             logUpdatedEvolutions(log, romHandler.getTimeBasedEvoUpdates(), null);
         }
