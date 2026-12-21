@@ -1375,7 +1375,7 @@ public class NewRandomizerGUI {
     }
 
     private void showMessageDialogWithLink(String text, String url) {
-        JLabel label = new JLabel("<html><a href=\"" + url + "\">For more information, click here.</a>");
+        JLabel label = new JLabel("<html><a href=\"" + url + "\">" + bundle.getString("GUI.moreInformationLink") + "</a>");
         label.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
