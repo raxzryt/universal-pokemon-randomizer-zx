@@ -127,10 +127,10 @@ public class CustomNamesEditorDialog extends javax.swing.JDialog {
             byte[] data = cns.getBytes();
             FileFunctions.writeBytesToFile(SysConstants.ROOT_PATH + SysConstants.customNamesFile, data);
             pendingChanges = false;
-            JOptionPane.showMessageDialog(this, "Custom names saved.");
+            JOptionPane.showMessageDialog(this, "사용자 지정 이름을 저장했습니다.");
             return true;
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Could not save changes.");
+            JOptionPane.showMessageDialog(this, "변경 사항을 저장하지 못했습니다.");
             return false;
         }
     }
