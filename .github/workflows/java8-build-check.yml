@@ -1,4 +1,4 @@
-name: Java 8 build and GUI smoke test
+name: Java 8 compatibility build and GUI smoke test
 
 on:
   push:
