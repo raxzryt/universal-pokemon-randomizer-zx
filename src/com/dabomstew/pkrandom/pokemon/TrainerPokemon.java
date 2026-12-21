@@ -63,7 +63,7 @@ public class TrainerPokemon {
             // This can be filled in with the actual name when written to the log.
             s += "@%s";
         }
-        s+= " Lv" + level;
+        s+= " 레벨 " + level;
         return s;
     }
 
