@@ -86,6 +86,8 @@ def main():
         "enforceKoreanPlatinumLocks()",
         "ptRandomCompletelyRadioButton.setEnabled(false)",
         "peRandomRadioButton.setEnabled(false)",
+        "mdRandomizeMovePowerCheckBox.setSelected(true)",
+        "mdRandomizeMoveTypesCheckBox.setEnabled(false)",
         "always save the detailed log",
         "saveLogFile(filename, out)",
     ))
@@ -117,6 +119,11 @@ def main():
     require_contains("Randomizer.java", randomizer, (
         "private boolean isKoreanPlatinumProfile()",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getTypesMod()",
+        "settings.setRandomizeMovePowers(true)",
+        "settings.setRandomizeMoveAccuracies(false)",
+        "settings.setRandomizeMovePPs(false)",
+        "settings.setRandomizeMoveTypes(false)",
+        "settings.setRandomizeMoveCategory(false)",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getEvolutionsMod()",
         "settings.isLimitPokemon() && !preserveKoreanPlatinumEvolutionGraph",
         "settings.isChangeImpossibleEvolutions() && !preserveKoreanPlatinumEvolutionGraph",
