@@ -68,9 +68,9 @@ public final class LevelOneEvolutionRulesSmokeTest {
                 "item/day branch selector was not preserved");
         check(stoneBranch.type == EvolutionType.STONE && stoneBranch.extraInfo == 84,
                 "stone branch selector was not preserved");
-        check(nincadaMain.type == EvolutionType.LEVEL && nincadaMain.extraInfo == 20
+        check(nincadaMain.type == EvolutionType.LEVEL && nincadaMain.extraInfo == 1
                         && nincadaExtra.type == EvolutionType.LEVEL_IS_EXTRA,
-                "Nincada/Shedinja special evolution was modified");
+                "Nincada's level threshold or Shedinja special evolution was modified");
         check(extraEvolution.type == EvolutionType.LEVEL_CREATE_EXTRA && extraEvolution.extraInfo == 20,
                 "extra evolution method was modified");
         System.out.println("진화 규칙 8개 검증 성공");
