@@ -20,8 +20,19 @@ public final class KoreanPlatinumEvolutionRules {
         }
 
         for (Pokemon pokemon : pokemonList) {
-            if (pokemon == null || pokemon.number == Species.nincada
-                    || pokemon.evolutionsFrom.isEmpty()) {
+            if (pokemon == null || pokemon.evolutionsFrom.isEmpty()) {
+                continue;
+            }
+
+            if (pokemon.number == Species.nincada) {
+                // Lower Nincada's Ninjask threshold, but retain LEVEL_IS_EXTRA for Shedinja.
+                for (Evolution evolution : pokemon.evolutionsFrom) {
+                    if (evolution.type.usesLevel()
+                            && evolution.type != EvolutionType.LEVEL_CREATE_EXTRA
+                            && evolution.type != EvolutionType.LEVEL_IS_EXTRA) {
+                        evolution.extraInfo = 1;
+                    }
+                }
                 continue;
             }
 
