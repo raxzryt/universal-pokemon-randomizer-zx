@@ -70,7 +70,7 @@ public class CustomNamesEditorDialog extends javax.swing.JDialog {
             java.awt.EventQueue.invokeLater(() -> JOptionPane.showMessageDialog(
                     CustomNamesEditorDialog.this,
                     String.format(
-                            "Welcome to the custom names editor!\nThis is where you can edit the names used for options like \"Randomize Trainer Names\".\nThe names are initially populated with a few default names included with the randomizer.\nYou can share your customized name sets with others, too!\nJust send them the %s file created in the randomizer directory.",
+                            "사용자 지정 이름 편집기에 오신 것을 환영합니다!\n트레이너 이름 랜덤화 등의 기능에 사용할 이름을 여기서 편집할 수 있습니다. \"Randomize Trainer Names\".\n처음에는 랜덤라이저에 포함된 기본 이름이 입력되어 있습니다.\n사용자 지정 이름 세트를 다른 사람과 공유할 수도 있습니다!\n랜덤라이저 폴더에 생성된 %s 파일을 전달하면 됩니다.",
                             SysConstants.customNamesFile)));
         }
 
@@ -139,7 +139,7 @@ public class CustomNamesEditorDialog extends javax.swing.JDialog {
         if (pendingChanges) {
             int result = JOptionPane
                     .showConfirmDialog(this,
-                            "You've made some unsaved changes to your custom names.\nDo you want to save them before closing the editor?");
+                            "사용자 지정 이름에 저장하지 않은 변경 사항이 있습니다.\n편집기를 닫기 전에 저장할까요?");
             if (result == JOptionPane.YES_OPTION) {
                 if (save()) {
                     dispose();
