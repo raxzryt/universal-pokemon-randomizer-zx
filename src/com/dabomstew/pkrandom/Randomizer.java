@@ -75,18 +75,7 @@ public class Randomizer {
         RandomSource.seed(seed);
         final boolean preserveKoreanPlatinumEvolutionGraph = isKoreanPlatinumProfile();
         if (preserveKoreanPlatinumEvolutionGraph) {
-            settings.setTypesMod(Settings.TypesMod.UNCHANGED);
-            settings.setEvolutionsMod(Settings.EvolutionsMod.UNCHANGED);
-            settings.setChangeImpossibleEvolutions(false);
-            settings.setMakeEvolutionsEasier(false);
-            settings.setRemoveTimeBasedEvolutions(false);
-            settings.setRandomizeMovePowers(true);
-            settings.setRandomizeMoveAccuracies(false);
-            settings.setRandomizeMovePPs(false);
-            settings.setRandomizeMoveTypes(false);
-            settings.setRandomizeMoveCategory(false);
-            settings.setUpdateMoves(false);
-            settings.setUpdateMovesLegacy(false);
+            settings.enforceKoreanPlatinumProfile();
         }
 
         int checkValue = 0;
