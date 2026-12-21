@@ -45,6 +45,13 @@ def main():
     if non_korean:
         raise ValueError("한글이 없는 번역: " + ", ".join(non_korean))
 
+    for form_path in GUI.glob("*.form"):
+        form_text = form_path.read_text(encoding="utf-8")
+        hardcoded = [value for value in re.findall(r'<text value="([^"]*)"', form_text)
+                     if re.search(r"[A-Za-z]{3,}", value)]
+        if hardcoded:
+            raise ValueError(f"{form_path.name}: 폼에 남은 영문 화면 문구: " + ", ".join(hardcoded))
+
     for rel in ("launcher/launcher_WINDOWS.bat", "launcher/launcher_MAC.command", "launcher/launcher_UNIX.sh"):
         content = (ROOT / rel).read_text(encoding="utf-8")
         require_contains(rel, content, ("-Duser.language=ko", "-Duser.country=KR", "PokeRandoZX.jar"))
@@ -112,6 +119,8 @@ def main():
         "한국판 플래티넘 전용 규칙",
         "private void logKoreanPlatinumEvolutionRules(PrintStream log)",
         "원본 타입        |체력|공격|방어|특공|특방|속도",
+        "pkmn.number, pkmn.fullName(), typeString",
+        "logKoreanPlatinumEvolutionRules(log)",
         "--포켓몬 종족값 및 타입--",
         "번호|이름",
         "|특성",
