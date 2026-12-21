@@ -581,7 +581,7 @@ public class NewRandomizerGUI {
         }
         if (initialPopup) {
             String message = String.format(bundle.getString("GUI.firstStart"),Version.VERSION_STRING);
-            JLabel label = new JLabel("<html><a href=\"https://github.com/Ajarmar/universal-pokemon-randomizer-zx/wiki/Important-Information\">Checking out the \"Important Information\" page on the Wiki is highly recommended.</a>");
+            JLabel label = new JLabel("<html><a href=\"https://github.com/Ajarmar/universal-pokemon-randomizer-zx/wiki/Important-Information\">" + bundle.getString("GUI.wikiImportantInfoLink") + "</a>");
             label.addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(MouseEvent e) {
@@ -604,13 +604,13 @@ public class NewRandomizerGUI {
     private void showInvalidRomPopup() {
         if (showInvalidRomPopup) {
             String message = String.format(bundle.getString("GUI.invalidRomMessage"));
-            JLabel label = new JLabel("<html><b>Randomizing ROM hacks or bad ROM dumps is not supported and may cause issues.</b>");
-            JCheckBox checkbox = new JCheckBox("Don't show this again");
+            JLabel label = new JLabel("<html><b>" + bundle.getString("GUI.invalidRomWarning") + "</b>");
+            JCheckBox checkbox = new JCheckBox(bundle.getString("GUI.dontShowAgain"));
             Object[] messages = {message, label, checkbox};
-            Object[] options = {"OK"};
+            Object[] options = {bundle.getString("GUI.ok")};
             JOptionPane.showOptionDialog(frame,
                     messages,
-                    "Invalid ROM detected",
+                    bundle.getString("GUI.invalidRomTitle"),
                     JOptionPane.OK_OPTION,
                     JOptionPane.WARNING_MESSAGE,
                     null,
@@ -1215,7 +1215,7 @@ public class NewRandomizerGUI {
         } else if (romHandler.generationOfPokemon() == 6 || romHandler.generationOfPokemon() == 7) {
             Object[] options3DS = {"CXI", "LayeredFS"};
             String question = "Would you like to output your 3DS game as a CXI file or as a LayeredFS directory?";
-            JLabel label = new JLabel("<html><a href=\"https://github.com/Ajarmar/universal-pokemon-randomizer-zx/wiki/Randomizing-the-3DS-games#changes-to-saving-a-rom-when-working-with-3ds-games\">For more information, click here.</a>");
+            JLabel label = new JLabel("<html><a href=\"https://github.com/Ajarmar/universal-pokemon-randomizer-zx/wiki/Randomizing-the-3DS-games#changes-to-saving-a-rom-when-working-with-3ds-games\">" + bundle.getString("GUI.moreInformationLink") + "</a>");
             label.addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(MouseEvent e) {
@@ -2664,7 +2664,7 @@ public class NewRandomizerGUI {
                 romNameLabel.setForeground(Color.RED);
                 romCodeLabel.setForeground(Color.RED);
                 romSupportLabel.setForeground(Color.RED);
-                romSupportLabel.setText("<html>" + bundle.getString("GUI.romSupportPrefix") + " <b>Unofficial ROM</b>");
+                romSupportLabel.setText("<html>" + bundle.getString("GUI.romSupportPrefix") + " <b>" + bundle.getString("GUI.unofficialRom") + "</b>");
                 showInvalidRomPopup();
             } else {
                 romNameLabel.setForeground(Color.BLACK);
