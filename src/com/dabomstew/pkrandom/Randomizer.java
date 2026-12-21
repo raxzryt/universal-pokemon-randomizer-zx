@@ -1268,6 +1268,18 @@ public class Randomizer {
         return checkValue;
     }
 
+    private String koreanMoveCategory(MoveCategory category) {
+        if (category == null) {
+            return "알 수 없음";
+        }
+        switch (category) {
+            case PHYSICAL: return "물리";
+            case SPECIAL: return "특수";
+            case STATUS: return "변화";
+            default: return category.toString();
+        }
+    }
+
     private void logMoveChanges(final PrintStream log) {
 
         log.println("--기술 데이터--");
@@ -1283,7 +1295,7 @@ public class Randomizer {
                 log.printf("%3d|%-15s|%-8s|%5d|%4d|%3d", mv.internalId, mv.name, mvType, mv.power,
                         (int) mv.hitratio, mv.pp);
                 if (romHandler.hasPhysicalSpecialSplit()) {
-                    log.printf("| %s", mv.category.toString());
+                    log.printf("| %s", koreanMoveCategory(mv.category));
                 }
                 log.println();
             }
