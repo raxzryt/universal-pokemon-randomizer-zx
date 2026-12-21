@@ -1060,21 +1060,16 @@ public class NewRandomizerGUI {
                                 return;
                             }
                         } else if (!batchRandomization) {
-                            int response = JOptionPane.showConfirmDialog(frame,
-                                    bundle.getString("GUI.saveLogDialog.text"),
-                                    bundle.getString("GUI.saveLogDialog.title"),
-                                    JOptionPane.YES_NO_OPTION);
-                            if (response == JOptionPane.YES_OPTION) {
-                                try {
-                                    saveLogFile(filename, out);
-                                } catch (IOException e) {
-                                    JOptionPane.showMessageDialog(frame,
-                                            bundle.getString("GUI.logSaveFailed"));
-                                    return;
-                                }
+                            // PokeRando KR: always save the detailed log after successful randomization.
+                            try {
+                                saveLogFile(filename, out);
+                            } catch (IOException e) {
                                 JOptionPane.showMessageDialog(frame,
-                                        String.format(bundle.getString("GUI.logSaved"), filename));
+                                        bundle.getString("GUI.logSaveFailed"));
+                                return;
                             }
+                            JOptionPane.showMessageDialog(frame,
+                                    String.format(bundle.getString("GUI.logSaved"), filename));
                         }
                         if (presetMode) {
                             JOptionPane.showMessageDialog(frame,
