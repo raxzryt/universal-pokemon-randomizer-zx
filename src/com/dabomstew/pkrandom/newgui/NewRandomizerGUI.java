@@ -2045,7 +2045,7 @@ public class NewRandomizerGUI {
         pbsEXPCurveComboBox.setVisible(true);
         pbsEXPCurveComboBox.setEnabled(false);
         pbsEXPCurveComboBox.setSelectedIndex(0);
-        pbsEXPCurveComboBox.setModel(new DefaultComboBoxModel<>(new String[] { "Medium Fast" }));
+        pbsEXPCurveComboBox.setModel(new DefaultComboBoxModel<>(new String[] { "중간 빠름" }));
         pbsFollowEvolutionsCheckBox.setVisible(true);
         pbsFollowEvolutionsCheckBox.setEnabled(false);
         pbsFollowEvolutionsCheckBox.setSelected(false);
@@ -2285,7 +2285,7 @@ public class NewRandomizerGUI {
         pmsEvolutionMovesCheckBox.setSelected(false);
         tpComboBox.setVisible(true);
         tpComboBox.setEnabled(false);
-        tpComboBox.setModel(new DefaultComboBoxModel<>(new String[] { "Unchanged" }));
+        tpComboBox.setModel(new DefaultComboBoxModel<>(new String[] { "변경 안 함" }));
         tpRivalCarriesStarterCheckBox.setVisible(true);
         tpRivalCarriesStarterCheckBox.setEnabled(false);
         tpRivalCarriesStarterCheckBox.setSelected(false);
@@ -2700,7 +2700,7 @@ public class NewRandomizerGUI {
             ExpCurve[] expCurves = getEXPCurvesForGeneration(pokemonGeneration);
             String[] expCurveNames = new String[expCurves.length];
             for (int i = 0; i < expCurves.length; i++) {
-                expCurveNames[i] = expCurves[i].toString();
+                expCurveNames[i] = getKoreanExpCurveName(expCurves[i]);
             }
             pbsEXPCurveComboBox.setModel(new DefaultComboBoxModel<>(expCurveNames));
             pbsEXPCurveComboBox.setSelectedIndex(0);
@@ -3982,6 +3982,18 @@ public class NewRandomizerGUI {
             JOptionPane.showMessageDialog(null,
                     String.format(bundle.getString("GUI.configFileMissing"), e.getMessage()));
             System.exit(1);
+        }
+    }
+
+    private String getKoreanExpCurveName(ExpCurve curve) {
+        switch (curve) {
+            case MEDIUM_FAST: return "중간 빠름";
+            case MEDIUM_SLOW: return "중간 느림";
+            case FAST: return "빠름";
+            case SLOW: return "느림";
+            case ERRATIC: return "변덕";
+            case FLUCTUATING: return "불규칙";
+            default: return curve.toString();
         }
     }
 
