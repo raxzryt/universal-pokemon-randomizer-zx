@@ -3717,6 +3717,10 @@ public class NewRandomizerGUI {
         mdRandomizeMoveTypesCheckBox.setEnabled(false);
         mdRandomizeMoveCategoryCheckBox.setSelected(false);
         mdRandomizeMoveCategoryCheckBox.setEnabled(false);
+        mdUpdateMovesCheckBox.setSelected(false);
+        mdUpdateMovesCheckBox.setEnabled(false);
+        mdUpdateComboBox.setSelectedIndex(0);
+        mdUpdateComboBox.setEnabled(false);
     }
 
     private void initTweaksPanel() {
