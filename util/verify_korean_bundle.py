@@ -120,6 +120,8 @@ def main():
     randomizer = (ROOT / "src/com/dabomstew/pkrandom/Randomizer.java").read_text(encoding="utf-8")
     require_contains("Randomizer.java", randomizer, (
         "private boolean isKoreanPlatinumProfile()",
+        "settings.setTypesMod(Settings.TypesMod.UNCHANGED)",
+        "settings.setEvolutionsMod(Settings.EvolutionsMod.UNCHANGED)",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getTypesMod()",
         "settings.setRandomizeMovePowers(true)",
         "settings.setRandomizeMoveAccuracies(false)",
