@@ -767,7 +767,7 @@ public class Randomizer {
             try {
                 evoStr.append(" -> ").append(pkmn.evolutionsFrom.get(0).to.fullName());
             } catch (Exception e) {
-                evoStr.append(" (no evolution)");
+                evoStr.append(" (진화 없음)");
             }
 
             StringBuilder sb = new StringBuilder();
@@ -775,20 +775,20 @@ public class Randomizer {
             if (romHandler instanceof Gen1RomHandler) {
                 sb.append(String.format("%03d %s", i, pkmn.fullName()))
                         .append(evoStr).append(System.getProperty("line.separator"))
-                        .append(String.format("HP   %-3d", pkmn.hp)).append(System.getProperty("line.separator"))
-                        .append(String.format("ATK  %-3d", pkmn.attack)).append(System.getProperty("line.separator"))
-                        .append(String.format("DEF  %-3d", pkmn.defense)).append(System.getProperty("line.separator"))
-                        .append(String.format("SPEC %-3d", pkmn.special)).append(System.getProperty("line.separator"))
-                        .append(String.format("SPE  %-3d", pkmn.speed)).append(System.getProperty("line.separator"));
+                        .append(String.format("체력 %-3d", pkmn.hp)).append(System.getProperty("line.separator"))
+                        .append(String.format("공격 %-3d", pkmn.attack)).append(System.getProperty("line.separator"))
+                        .append(String.format("방어 %-3d", pkmn.defense)).append(System.getProperty("line.separator"))
+                        .append(String.format("특수 %-3d", pkmn.special)).append(System.getProperty("line.separator"))
+                        .append(String.format("속도 %-3d", pkmn.speed)).append(System.getProperty("line.separator"));
             } else {
                 sb.append(String.format("%03d %s", i, pkmn.fullName()))
                         .append(evoStr).append(System.getProperty("line.separator"))
-                        .append(String.format("HP  %-3d", pkmn.hp)).append(System.getProperty("line.separator"))
-                        .append(String.format("ATK %-3d", pkmn.attack)).append(System.getProperty("line.separator"))
-                        .append(String.format("DEF %-3d", pkmn.defense)).append(System.getProperty("line.separator"))
-                        .append(String.format("SPA %-3d", pkmn.spatk)).append(System.getProperty("line.separator"))
-                        .append(String.format("SPD %-3d", pkmn.spdef)).append(System.getProperty("line.separator"))
-                        .append(String.format("SPE %-3d", pkmn.speed)).append(System.getProperty("line.separator"));
+                        .append(String.format("체력 %-3d", pkmn.hp)).append(System.getProperty("line.separator"))
+                        .append(String.format("공격 %-3d", pkmn.attack)).append(System.getProperty("line.separator"))
+                        .append(String.format("방어 %-3d", pkmn.defense)).append(System.getProperty("line.separator"))
+                        .append(String.format("특공 %-3d", pkmn.spatk)).append(System.getProperty("line.separator"))
+                        .append(String.format("특방 %-3d", pkmn.spdef)).append(System.getProperty("line.separator"))
+                        .append(String.format("속도 %-3d", pkmn.speed)).append(System.getProperty("line.separator"));
             }
 
             i++;
@@ -797,21 +797,21 @@ public class Randomizer {
             for (MoveLearnt ml : data) {
                 try {
                     if (ml.level == 0) {
-                        sb.append("Learned upon evolution: ")
+                        sb.append("진화 시 습득: ")
                                 .append(moves.get(ml.move).name).append(System.getProperty("line.separator"));
                     } else {
-                        sb.append("Level ")
+                        sb.append("레벨 ")
                                 .append(String.format("%-2d", ml.level))
                                 .append(": ")
                                 .append(moves.get(ml.move).name).append(System.getProperty("line.separator"));
                     }
                 } catch (NullPointerException ex) {
-                    sb.append("invalid move at level").append(ml.level);
+                    sb.append("레벨 ").append(ml.level).append("에서 잘못된 기술");
                 }
             }
             List<Integer> eggMove = eggMoves.get(pkmn.number);
             if (eggMove != null && eggMove.size() != 0) {
-                sb.append("Egg Moves:").append(System.getProperty("line.separator"));
+                sb.append("교배 기술:").append(System.getProperty("line.separator"));
                 for (Integer move : eggMove) {
                     sb.append(" - ").append(moves.get(move).name).append(System.getProperty("line.separator"));
                 }
@@ -827,50 +827,19 @@ public class Randomizer {
     }
 
     private void logMoveUpdates(PrintStream log) {
-        log.println("--기술 데이터 변경--");
+        log.println("--기술 데이터 업데이트--");
         List<Move> moves = romHandler.getMoves();
         Map<Integer, boolean[]> moveUpdates = romHandler.getMoveUpdates();
         for (int moveID : moveUpdates.keySet()) {
             boolean[] changes = moveUpdates.get(moveID);
-            Move mv = moves.get(moveID);
-            List<String> nonTypeChanges = new ArrayList<>();
-            if (changes[0]) {
-                nonTypeChanges.add(String.format("%d power", mv.power));
-            }
-            if (changes[1]) {
-                nonTypeChanges.add(String.format("%d PP", mv.pp));
-            }
-            if (changes[2]) {
-                nonTypeChanges.add(String.format("%.00f%% accuracy", mv.hitratio));
-            }
-            String logStr = "Made " + mv.name;
-            // type or not?
-            if (changes[3]) {
-                logStr += " be " + mv.type + "-type";
-                if (nonTypeChanges.size() > 0) {
-                    logStr += " and";
-                }
-            }
-            if (changes[4]) {
-                if (mv.category == MoveCategory.PHYSICAL) {
-                    logStr += " a Physical move";
-                } else if (mv.category == MoveCategory.SPECIAL) {
-                    logStr += " a Special move";
-                } else if (mv.category == MoveCategory.STATUS) {
-                    logStr += " a Status move";
-                }
-            }
-            if (nonTypeChanges.size() > 0) {
-                logStr += " have ";
-                if (nonTypeChanges.size() == 3) {
-                    logStr += nonTypeChanges.get(0) + ", " + nonTypeChanges.get(1) + " and " + nonTypeChanges.get(2);
-                } else if (nonTypeChanges.size() == 2) {
-                    logStr += nonTypeChanges.get(0) + " and " + nonTypeChanges.get(1);
-                } else {
-                    logStr += nonTypeChanges.get(0);
-                }
-            }
-            log.println(logStr);
+            Move move = moves.get(moveID);
+            List<String> details = new ArrayList<>();
+            if (changes[0]) details.add("위력 " + move.power);
+            if (changes[1]) details.add("PP " + move.pp);
+            if (changes[2]) details.add(String.format("명중률 %.0f%%", move.hitratio));
+            if (changes[3]) details.add("타입 " + koreanTypeName(move.type));
+            if (changes[4]) details.add("분류 " + koreanMoveCategory(move.category));
+            log.println(move.name + ": " + String.join(", ", details));
         }
         log.println();
     }
@@ -1083,7 +1052,7 @@ public class Randomizer {
                                       Set<EvolutionUpdate> otherUpdatedEvolutions) {
         for (EvolutionUpdate evo: updatedEvolutions) {
             if (otherUpdatedEvolutions != null && otherUpdatedEvolutions.contains(evo)) {
-                log.println(evo.toString() + " (Overwritten by \"Make Evolutions Easier\", see below)");
+                log.println(evo.toString() + " (아래의 진화 조건 완화 설정으로 덮어씀)");
             } else {
                 log.println(evo.toString());
             }
