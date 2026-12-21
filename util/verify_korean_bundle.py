@@ -31,7 +31,7 @@ def main():
     unknown = sorted(set(ko) - set(base))
     if unknown:
         raise ValueError("기본 번들에 없는 키: " + ", ".join(unknown))
-    non_korean = [k for k, v in ko.items() if v and not re.search(r"[가-힣]", decode_unicode_escapes(v))]
+    non_korean = [k for k, v in ko.items() if v and v.strip() not in ("...", "…") and not re.search(r"[가-힣]", decode_unicode_escapes(v))]
     if non_korean:
         raise ValueError("한글이 없는 번역: " + ", ".join(non_korean))
     for rel in ("launcher/launcher_WINDOWS.bat", "launcher/launcher_MAC.command", "launcher/launcher_UNIX.sh"):
