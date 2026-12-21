@@ -983,7 +983,7 @@ public class Randomizer {
                             pkmn.hp, pkmn.attack, pkmn.defense, pkmn.spatk, pkmn.spdef, pkmn.speed);
                     if (abils > 0) {
                         log.printf("|" + abSpFormat + "|" + abSpFormat, romHandler.abilityName(pkmn.ability1),
-                                pkmn.ability1 == pkmn.ability2 ? "--" : romHandler.abilityName(pkmn.ability2));
+                                romHandler.abilityName(pkmn.ability2));
                         if (abils > 2) {
                             log.printf("|" + abSpFormat, romHandler.abilityName(pkmn.ability3));
                         }
