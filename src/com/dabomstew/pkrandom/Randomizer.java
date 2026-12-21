@@ -239,12 +239,12 @@ public class Randomizer {
 
         // Log everything afterwards, so that "impossible evolutions" can account for "easier evolutions"
         if (settings.isChangeImpossibleEvolutions()) {
-            log.println("--Removing Impossible Evolutions--");
+            log.println("--진화 불가능 조건 변경--");
             logUpdatedEvolutions(log, romHandler.getImpossibleEvoUpdates(), romHandler.getEasierEvoUpdates());
         }
 
         if (settings.isMakeEvolutionsEasier()) {
-            log.println("--Making Evolutions Easier--");
+            log.println("--진화 조건 완화--");
             if (!(romHandler instanceof Gen1RomHandler)) {
                 log.println("Friendship evolutions now take 160 happiness (was 220).");
             }
@@ -252,7 +252,7 @@ public class Randomizer {
         }
 
         if (settings.isRemoveTimeBasedEvolutions()) {
-            log.println("--Removing Timed-Based Evolutions--");
+            log.println("--시간대 진화 제거--");
             logUpdatedEvolutions(log, romHandler.getTimeBasedEvoUpdates(), null);
         }
 
@@ -387,9 +387,9 @@ public class Randomizer {
             if (moveTutorMovesChanged) {
                 checkValue = logMoveTutorMoves(log, checkValue, oldMtMoves);
             } else if (settings.getMovesetsMod() == Settings.MovesetsMod.METRONOME_ONLY) {
-                log.println("Move Tutor Moves: Metronome Only." + NEWLINE);
+                log.println("기술 가르침 기술: 손가락흔들기 전용." + NEWLINE);
             } else {
-                log.println("Move Tutor Moves: Unchanged." + NEWLINE);
+                log.println("기술 가르침 기술: 변경 안 함." + NEWLINE);
             }
 
             // Move Tutor Compatibility
@@ -686,14 +686,14 @@ public class Randomizer {
             gameName = gameName + " (" + romHandler.getGameUpdateVersion() + ")";
         }
         log.println("------------------------------------------------------------------");
-        log.println("Randomization of " + gameName + " completed.");
+        log.println("랜덤화 완료: " + gameName + " completed.");
         log.println("Time elapsed: " + (System.currentTimeMillis() - startTime) + "ms");
-        log.println("RNG Calls: " + RandomSource.callsSinceSeed());
+        log.println("난수 생성 횟수: " + RandomSource.callsSinceSeed());
         log.println("------------------------------------------------------------------");
         log.println();
 
         // Diagnostics
-        log.println("--ROM Diagnostics--");
+        log.println("--롬 진단 정보--");
         if (!romHandler.isRomValid()) {
             log.println(bundle.getString("Log.InvalidRomLoaded"));
         }
@@ -703,7 +703,7 @@ public class Randomizer {
     }
 
     private int logMoveTutorMoves(PrintStream log, int checkValue, List<Integer> oldMtMoves) {
-        log.println("--Move Tutor Moves--");
+        log.println("--기술 가르침 기술--");
         List<Integer> newMtMoves = romHandler.getMoveTutorMoves();
         List<Move> moves = romHandler.getMoves();
         for (int i = 0; i < newMtMoves.size(); i++) {
@@ -716,7 +716,7 @@ public class Randomizer {
     }
 
     private int logTMMoves(PrintStream log, int checkValue) {
-        log.println("--TM Moves--");
+        log.println("--기술머신 기술--");
         List<Integer> tmMoves = romHandler.getTMMoves();
         List<Move> moves = romHandler.getMoves();
         for (int i = 0; i < tmMoves.size(); i++) {
@@ -728,7 +728,7 @@ public class Randomizer {
     }
 
     private void logTrades(PrintStream log, List<IngameTrade> oldTrades) {
-        log.println("--In-Game Trades--");
+        log.println("--게임 내 교환--");
         List<IngameTrade> newTrades = romHandler.getIngameTrades();
         int size = oldTrades.size();
         for (int i = 0; i < size; i++) {
@@ -744,7 +744,7 @@ public class Randomizer {
     }
 
     private void logMovesetChanges(PrintStream log) {
-        log.println("--Pokemon Movesets--");
+        log.println("--포켓몬 기술 배치--");
         List<String> movesets = new ArrayList<>();
         Map<Integer, List<MoveLearnt>> moveData = romHandler.getMovesLearnt();
         Map<Integer, List<Integer>> eggMoves = romHandler.getEggMoves();
@@ -819,7 +819,7 @@ public class Randomizer {
     }
 
     private void logMoveUpdates(PrintStream log) {
-        log.println("--Move Updates--");
+        log.println("--기술 데이터 업데이트--");
         List<Move> moves = romHandler.getMoves();
         Map<Integer, boolean[]> moveUpdates = romHandler.getMoveUpdates();
         for (int moveID : moveUpdates.keySet()) {
@@ -868,7 +868,7 @@ public class Randomizer {
     }
 
     private void logEvolutionChanges(PrintStream log) {
-        log.println("--Randomized Evolutions--");
+        log.println("--진화 정보--");
         List<Pokemon> allPokes = romHandler.getPokemonInclFormes();
         for (Pokemon pk : allPokes) {
             if (pk != null && !pk.actuallyCosmetic) {
@@ -890,18 +890,45 @@ public class Randomizer {
         log.println();
     }
 
+    private String koreanTypeName(Type type) {
+        if (type == null) {
+            return "???";
+        }
+        switch (type) {
+            case NORMAL: return "노말";
+            case FIGHTING: return "격투";
+            case FLYING: return "비행";
+            case GRASS: return "풀";
+            case WATER: return "물";
+            case FIRE: return "불꽃";
+            case ROCK: return "바위";
+            case GROUND: return "땅";
+            case PSYCHIC: return "에스퍼";
+            case BUG: return "벌레";
+            case DRAGON: return "드래곤";
+            case ELECTRIC: return "전기";
+            case GHOST: return "고스트";
+            case POISON: return "독";
+            case ICE: return "얼음";
+            case STEEL: return "강철";
+            case DARK: return "악";
+            case FAIRY: return "페어리";
+            default: return type.toString();
+        }
+    }
+
     private void logPokemonTraitChanges(final PrintStream log) {
         List<Pokemon> allPokes = romHandler.getPokemonInclFormes();
         String[] itemNames = romHandler.getItemNames();
         // Log base stats & types
-        log.println("--Pokemon Base Stats & Types--");
+        log.println("--포켓몬 종족값 및 타입--");
         if (romHandler instanceof Gen1RomHandler) {
-            log.println("NUM|NAME      |TYPE             |  HP| ATK| DEF| SPE|SPEC");
+            log.println("번호|이름      |타입             |  HP|공격|방어|스피드|특수");
             for (Pokemon pkmn : allPokes) {
                 if (pkmn != null) {
-                    String typeString = pkmn.primaryType == null ? "???" : pkmn.primaryType.toString();
+                    String typeString = koreanTypeName(pkmn.primaryType);
                     if (pkmn.secondaryType != null) {
-                        typeString += "/" + pkmn.secondaryType.toString();
+                        typeString += "/" + koreanTypeName(pkmn.secondaryType);
                     }
                     log.printf("%3d|%-10s|%-17s|%4d|%4d|%4d|%4d|%4d" + NEWLINE, pkmn.number, pkmn.fullName(), typeString,
                             pkmn.hp, pkmn.attack, pkmn.defense, pkmn.speed, pkmn.special );
@@ -927,12 +954,12 @@ public class Randomizer {
                 abSpFormat = "%-16s";
             }
 
-            log.print("NUM|NAME" + nameSp + "|TYPE             |  HP| ATK| DEF|SATK|SDEF| SPD");
+            log.print("번호|이름" + nameSp + "|타입             |  HP|공격|방어|특공|특방|속도");
             int abils = romHandler.abilitiesPerPokemon();
             for (int i = 0; i < abils; i++) {
-                log.print("|ABILITY" + (i + 1) + abSp);
+                log.print("|특성" + (i + 1) + abSp);
             }
-            log.print("|ITEM");
+            log.print("|소지 아이템");
             log.println();
             int i = 0;
             for (Pokemon pkmn : allPokes) {
@@ -983,7 +1010,7 @@ public class Randomizer {
     }
 
     private void logTMHMCompatibility(final PrintStream log) {
-        log.println("--TM Compatibility--");
+        log.println("--기술머신 호환성--");
         Map<Pokemon, boolean[]> compat = romHandler.getTMHMCompatibility();
         List<Integer> tmHMs = new ArrayList<>(romHandler.getTMMoves());
         tmHMs.addAll(romHandler.getHMMoves());
@@ -993,7 +1020,7 @@ public class Randomizer {
     }
 
     private void logTutorCompatibility(final PrintStream log) {
-        log.println("--Move Tutor Compatibility--");
+        log.println("--기술 가르침 호환성--");
         Map<Pokemon, boolean[]> compat = romHandler.getMoveTutorCompatibility();
         List<Integer> tutorMoves = romHandler.getMoveTutorMoves();
         List<Move> moveData = romHandler.getMoves();
@@ -1060,13 +1087,13 @@ public class Randomizer {
 
         switch(settings.getStartersMod()) {
             case CUSTOM:
-                log.println("--Custom Starters--");
+                log.println("--사용자 지정 스타팅--");
                 break;
             case COMPLETELY_RANDOM:
-                log.println("--Random Starters--");
+                log.println("--랜덤 스타팅--");
                 break;
             case RANDOM_WITH_TWO_EVOLUTIONS:
-                log.println("--Random 2-Evolution Starters--");
+                log.println("--2단 진화 스타팅--");
                 break;
             default:
                 break;
@@ -1083,7 +1110,7 @@ public class Randomizer {
 
     private void logWildPokemonChanges(final PrintStream log) {
 
-        log.println("--Wild Pokemon--");
+        log.println("--야생 포켓몬--");
         boolean useTimeBasedEncounters = settings.isUseTimeBasedEncounters() ||
                 (settings.getWildPokemonMod() == Settings.WildPokemonMod.UNCHANGED && settings.isWildLevelsModified());
         List<EncounterSet> encounters = romHandler.getEncounters(useTimeBasedEncounters);
@@ -1139,7 +1166,7 @@ public class Randomizer {
     }
 
     private void maybeLogTrainerChanges(final PrintStream log, List<String> originalTrainerNames, boolean trainerNamesChanged, boolean logTrainerMovesets) {
-        log.println("--Trainers Pokemon--");
+        log.println("--트레이너 포켓몬--");
         List<Trainer> trainers = romHandler.getTrainers();
         for (Trainer t : trainers) {
             log.print("#" + t.index + " ");
@@ -1201,7 +1228,7 @@ public class Randomizer {
 
         List<StaticEncounter> newStatics = romHandler.getStaticPokemon();
 
-        log.println("--Static Pokemon--");
+        log.println("--고정 포켓몬--");
         Map<String, Integer> seenPokemon = new TreeMap<>();
         for (int i = 0; i < oldStatics.size(); i++) {
             StaticEncounter oldP = oldStatics.get(i);
@@ -1228,7 +1255,7 @@ public class Randomizer {
         List<TotemPokemon> newTotems = romHandler.getTotemPokemon();
 
         String[] itemNames = romHandler.getItemNames();
-        log.println("--Totem Pokemon--");
+        log.println("--토템 포켓몬--");
         for (int i = 0; i < oldTotems.size(); i++) {
             TotemPokemon oldP = oldTotems.get(i);
             TotemPokemon newP = newTotems.get(i);
@@ -1243,16 +1270,16 @@ public class Randomizer {
 
     private void logMoveChanges(final PrintStream log) {
 
-        log.println("--Move Data--");
-        log.print("NUM|NAME           |TYPE    |POWER|ACC.|PP");
+        log.println("--기술 데이터--");
+        log.print("번호|기술 이름       |타입    |위력 |명중|PP");
         if (romHandler.hasPhysicalSpecialSplit()) {
-            log.print(" |CATEGORY");
+            log.print(" |분류");
         }
         log.println();
         List<Move> allMoves = romHandler.getMoves();
         for (Move mv : allMoves) {
             if (mv != null) {
-                String mvType = (mv.type == null) ? "???" : mv.type.toString();
+                String mvType = (mv.type == null) ? "???" : koreanTypeName(mv.type);
                 log.printf("%3d|%-15s|%-8s|%5d|%4d|%3d", mv.internalId, mv.name, mvType, mv.power,
                         (int) mv.hitratio, mv.pp);
                 if (romHandler.hasPhysicalSpecialSplit()) {
@@ -1266,7 +1293,7 @@ public class Randomizer {
 
     private void logShops(final PrintStream log) {
         String[] itemNames = romHandler.getItemNames();
-        log.println("--Shops--");
+        log.println("--상점 아이템--");
         Map<Integer, Shop> shopsDict = romHandler.getShopItems();
         for (int shopID : shopsDict.keySet()) {
             Shop shop = shopsDict.get(shopID);
@@ -1286,7 +1313,7 @@ public class Randomizer {
     private void logPickupItems(final PrintStream log) {
         List<PickupItem> pickupItems = romHandler.getPickupItems();
         String[] itemNames = romHandler.getItemNames();
-        log.println("--Pickup Items--");
+        log.println("--픽업 아이템--");
         for (int levelRange = 0; levelRange < 10; levelRange++) {
             int startingLevel = (levelRange * 10) + 1;
             int endingLevel = (levelRange + 1) * 10;
