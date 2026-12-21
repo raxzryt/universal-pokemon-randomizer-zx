@@ -51,7 +51,6 @@ public class EvolutionUpdate implements Comparable<EvolutionUpdate> {
         switch (type) {
             case LEVEL:
                 if (condensed) {
-                    String formatLength = this.additional ? "%-15s" : "%-20s";
                     return String.format("%-15s 진화 조건: %s최소 레벨 %s에서 %s",
                             fromName, additional ? "추가로 " : "", extraInfo, toName);
                 } else {
