@@ -82,16 +82,20 @@ jobs:
             exit 1
           fi
           echo "GUI가 정상적으로 시작되어 12초 동안 실행되었습니다."
-      - name: Windows용 실행 파일 묶음 업로드
+      - name: Windows용 실행 패키지 생성
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/PokeRandoKR
+          cp target/PokeRandoZX.jar dist/PokeRandoKR/
+          cp launcher/launcher_WINDOWS.bat launcher/launcher_MAC.command launcher/launcher_UNIX.sh dist/PokeRandoKR/
+          cp LICENSE.txt README.md docs/사용설명서.md dist/PokeRandoKR/
+          chmod +x dist/PokeRandoKR/launcher_MAC.command dist/PokeRandoKR/launcher_UNIX.sh
+          cd dist
+          zip -qr -UN=UTF8 PokeRandoKR.zip PokeRandoKR
+      - name: Windows용 실행 패키지 업로드
         uses: actions/upload-artifact@v4
         with:
           name: PokeRandoKR-Windows
-          path: |
-            target/PokeRandoZX.jar
-            launcher/launcher_WINDOWS.bat
-            launcher/launcher_MAC.command
-            launcher/launcher_UNIX.sh
-            LICENSE.txt
-            README.md
-            docs/사용설명서.md
+          path: dist/PokeRandoKR.zip
           if-no-files-found: error
