@@ -36,9 +36,10 @@ def main():
     unknown = sorted(set(ko) - set(base))
     if unknown:
         raise ValueError("기본 번들에 없는 키: " + ", ".join(unknown))
-    duplicate_visible = [k for k in base if k.endswith((".text", ".title")) and k not in ko]
-    if duplicate_visible:
-        raise ValueError("화면 표시 문자열 미번역: " + ", ".join(duplicate_visible))
+    missing_visible = [k for k in base if k.endswith((".text", ".title")) and k not in ko]
+    if missing_visible:
+        raise ValueError("화면 표시 문자열 미번역: " + ", ".join(missing_visible))
+    visible_count = sum(1 for k in base if k.endswith((".text", ".title")))
     non_korean = [k for k, v in ko.items() if v and v.strip() not in ("...", "…")
                   and not re.search(r"[가-힣]", decode_unicode_escapes(v))]
     if non_korean:
@@ -96,7 +97,7 @@ def main():
     ))
 
     print(f"통과: 기본 리소스 {len(base)}개, 한국어 번역 {len(ko)}개")
-    print(f"모든 화면 텍스트/제목 {len(duplicate_visible)}개 번역 확인")
+    print(f"모든 화면 텍스트/제목 {visible_count}개 번역 확인")
     print("기본 랜덤화 프로필, 한국판 플래티넘 진화, 자동 로그 및 한글 로그 검사 통과")
 
 if __name__ == "__main__":
