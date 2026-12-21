@@ -295,7 +295,7 @@ public class Randomizer {
         }
 
         // Move Data Log
-        // Placed here so it matches its position in randomizer interface
+        // Placed here so it matches its position in the randomizer interface
         if (movesChanged) {
             logMoveChanges(log);
         } else if (!movesUpdated) {
