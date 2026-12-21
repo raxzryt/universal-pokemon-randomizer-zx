@@ -3705,6 +3705,18 @@ public class NewRandomizerGUI {
         peMakeEvolutionsEasierCheckBox.setSelected(false);
         peRemoveTimeBasedEvolutionsCheckBox.setEnabled(false);
         peRemoveTimeBasedEvolutionsCheckBox.setSelected(false);
+
+        // Korean Platinum keeps move power randomization only.
+        mdRandomizeMovePowerCheckBox.setSelected(true);
+        mdRandomizeMovePowerCheckBox.setEnabled(false);
+        mdRandomizeMoveAccuracyCheckBox.setSelected(false);
+        mdRandomizeMoveAccuracyCheckBox.setEnabled(false);
+        mdRandomizeMovePPCheckBox.setSelected(false);
+        mdRandomizeMovePPCheckBox.setEnabled(false);
+        mdRandomizeMoveTypesCheckBox.setSelected(false);
+        mdRandomizeMoveTypesCheckBox.setEnabled(false);
+        mdRandomizeMoveCategoryCheckBox.setSelected(false);
+        mdRandomizeMoveCategoryCheckBox.setEnabled(false);
     }
 
     private void initTweaksPanel() {
