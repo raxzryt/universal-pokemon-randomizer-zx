@@ -1,5 +1,6 @@
 import java.lang.reflect.Field;
 import com.dabomstew.pkrandom.Settings;
+import com.dabomstew.pkrandom.BatchRandomizationSettings;
 
 public final class DefaultSettingsSmokeTest {
     private static Object value(String name) throws Exception {
@@ -36,6 +37,9 @@ public final class DefaultSettingsSmokeTest {
         expect("randomizeWildPokemonHeldItems", Boolean.TRUE);
         expect("tmsMod", Settings.TMsMod.RANDOM);
         expect("fieldItemsMod", Settings.FieldItemsMod.RANDOM);
-        System.out.println("기본 랜덤화 설정 20개 검증 성공");
+        if (!new BatchRandomizationSettings().shouldGenerateLogFile()) {
+            throw new AssertionError("batch randomization logs must be enabled by default");
+        }
+        System.out.println("기본 랜덤화 설정 21개 검증 성공");
     }
 }
