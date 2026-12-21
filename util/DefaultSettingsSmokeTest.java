@@ -24,6 +24,7 @@ public final class DefaultSettingsSmokeTest {
         expect("randomizeMoveAccuracies", Boolean.FALSE);
         expect("randomizeMovePPs", Boolean.FALSE);
         expect("randomizeMoveTypes", Boolean.FALSE);
+        expect("randomizeMoveCategory", Boolean.FALSE);
         expect("movesetsMod", Settings.MovesetsMod.COMPLETELY_RANDOM);
         expect("startWithGuaranteedMoves", Boolean.TRUE);
         expect("guaranteedMoveCount", Integer.valueOf(4));
@@ -40,6 +41,6 @@ public final class DefaultSettingsSmokeTest {
         if (!new BatchRandomizationSettings().shouldGenerateLogFile()) {
             throw new AssertionError("batch randomization logs must be enabled by default");
         }
-        System.out.println("기본 랜덤화 설정 21개 검증 성공");
+        System.out.println("기본 랜덤화 설정 22개 검증 성공");
     }
 }
