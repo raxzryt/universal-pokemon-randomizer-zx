@@ -4,24 +4,24 @@ package com.dabomstew.pkrandom;
 /*--  Randomizer.java - Can randomize a file based on settings.             --*/
 /*--                    Output varies by seed.                              --*/
 /*--                                                                        --*/
-/*--  Part of "Universal Pokemon Randomizer ZX" by the UPR-ZX team          --*/
+/*--  Part of "Universal Pokemon Randomizer ZX" by UPR-ZX team          --*/
 /*--  Originally part of "Universal Pokemon Randomizer" by Dabomstew        --*/
-/*--  Pokemon and any associated names and the like are                     --*/
+/*--  Pokemon and any associated names and like are                     --*/
 /*--  trademark and (C) Nintendo 1996-2020.                                 --*/
 /*--                                                                        --*/
-/*--  The custom code written here is licensed under the terms of the GPL:  --*/
+/*--  The custom code written here is licensed under terms of GPL:  --*/
 /*--                                                                        --*/
 /*--  This program is free software: you can redistribute it and/or modify  --*/
-/*--  it under the terms of the GNU General Public License as published by  --*/
-/*--  the Free Software Foundation, either version 3 of the License, or     --*/
+/*--  it under terms of GNU General Public License as published by  --*/
+/*--  Free Software Foundation, either version 3 of License, or     --*/
 /*--  (at your option) any later version.                                   --*/
 /*--                                                                        --*/
-/*--  This program is distributed in the hope that it will be useful,       --*/
-/*--  but WITHOUT ANY WARRANTY; without even the implied warranty of        --*/
-/*--  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the          --*/
+/*--  This program is distributed in hope that it will be useful,       --*/
+/*--  but WITHOUT ANY WARRANTY; without even implied warranty of        --*/
+/*--  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See          --*/
 /*--  GNU General Public License for more details.                          --*/
 /*--                                                                        --*/
-/*--  You should have received a copy of the GNU General Public License     --*/
+/*--  You should have received a copy of GNU General Public License     --*/
 /*--  along with this program. If not, see <http://www.gnu.org/licenses/>.  --*/
 /*----------------------------------------------------------------------------*/
 
@@ -71,9 +71,9 @@ public class Randomizer {
 
         int checkValue = 0;
 
-        log.println("Randomizer Version: " + Version.VERSION_STRING);
-        log.println("Random Seed: " + seed);
-        log.println("Settings String: " + Version.VERSION + settings.toString());
+        log.println("랜덤라이저 버전: " + Version.VERSION_STRING);
+        log.println("랜덤 시드: " + seed);
+        log.println("설정 문자열: " + Version.VERSION + settings.toString());
         log.println();
 
         // All possible changes that can be logged
@@ -96,8 +96,8 @@ public class Randomizer {
         boolean shopsChanged = false;
 
         // Limit Pokemon
-        // 1. Set Pokemon pool according to limits (or lack thereof)
-        // 2. If limited, remove evolutions that are outside of the pool
+        // 1. Set Pokemon pool according을(를) limits (or lack thereof)
+        // 2. If limited, remove evolutions that are outside of pool
 
         romHandler.setPokemonPool(settings);
 
@@ -106,7 +106,7 @@ public class Randomizer {
         }
 
         // Move updates & data changes
-        // 1. Update moves to a future generation
+        // 1. Update moves을(를) a future generation
         // 2. Randomize move stats
 
         if (settings.isUpdateMoves()) {
@@ -149,7 +149,7 @@ public class Randomizer {
             romHandler.applyMiscTweaks(settings);
         }
 
-        // Update base stats to a future generation
+        // Update base stats을(를) a future generation
         if (settings.isUpdateBaseStats()) {
             romHandler.updatePokemonStats(settings);
             pokemonTraitsChanged = true;
@@ -173,7 +173,7 @@ public class Randomizer {
         }
 
         // Random Evos
-        // Applied after type to pick new evos based on new types.
+        // Applied after type을(를) pick new evos based on new types.
 
         if (settings.getEvolutionsMod() == Settings.EvolutionsMod.RANDOM) {
             romHandler.randomizeEvolutions(settings);
@@ -211,7 +211,7 @@ public class Randomizer {
         if (pokemonTraitsChanged) {
             logPokemonTraitChanges(log);
         } else {
-            log.println("Pokemon base stats & type: unchanged" + NEWLINE);
+            log.println("포켓몬 종족값 및 타입: 변경 안 함" + NEWLINE);
         }
 
         for (Pokemon pkmn : romHandler.getPokemon()) {
@@ -246,7 +246,7 @@ public class Randomizer {
         if (settings.isMakeEvolutionsEasier()) {
             log.println("--진화 조건 완화--");
             if (!(romHandler instanceof Gen1RomHandler)) {
-                log.println("Friendship evolutions now take 160 happiness (was 220).");
+                log.println("친밀도 진화 기준이 220에서 160으로 변경되었습니다.");
             }
             logUpdatedEvolutions(log, romHandler.getEasierEvoUpdates(), null);
         }
@@ -257,7 +257,7 @@ public class Randomizer {
         }
 
         // Starter Pokemon
-        // Applied after type to update the strings correctly based on new types
+        // Applied after type을(를) update strings correctly based on new types
         switch(settings.getStartersMod()) {
             case CUSTOM:
                 romHandler.customStarters(settings);
@@ -283,11 +283,11 @@ public class Randomizer {
         }
 
         // Move Data Log
-        // Placed here so it matches its position in the randomizer interface
+        // Placed here so it matches its position in randomizer interface
         if (movesChanged) {
             logMoveChanges(log);
         } else if (!movesUpdated) {
-            log.println("Move Data: Unchanged." + NEWLINE);
+            log.println("기술 데이터: 변경 안 함." + NEWLINE);
         }
 
         // Movesets
@@ -307,13 +307,13 @@ public class Randomizer {
             movesetsChanged = true;
         }
 
-        // Show the new movesets if applicable
+        // Show new movesets if applicable
         if (movesetsChanged) {
             logMovesetChanges(log);
         } else if (settings.getMovesetsMod() == Settings.MovesetsMod.METRONOME_ONLY) {
-            log.println("Pokemon Movesets: Metronome Only." + NEWLINE);
+            log.println("포켓몬 기술 배치: 손가락흔들기 전용." + NEWLINE);
         } else {
-            log.println("Pokemon Movesets: Unchanged." + NEWLINE);
+            log.println("포켓몬 기술 배치: 변경 안 함." + NEWLINE);
         }
 
         // TMs
@@ -327,9 +327,9 @@ public class Randomizer {
         if (tmMovesChanged) {
             checkValue = logTMMoves(log, checkValue);
         } else if (settings.getMovesetsMod() == Settings.MovesetsMod.METRONOME_ONLY) {
-            log.println("TM Moves: Metronome Only." + NEWLINE);
+            log.println("기술머신 기술: 손가락흔들기 전용." + NEWLINE);
         } else {
-            log.println("TM Moves: Unchanged." + NEWLINE);
+            log.println("기술머신 기술: 변경 안 함." + NEWLINE);
         }
 
         // TM/HM compatibility
@@ -337,7 +337,7 @@ public class Randomizer {
         // 2. Ensure levelup move sanity
         // 3. Follow evolutions
         // 4. Full HM compatibility
-        // 5. Copy to cosmetic forms
+        // 5. Copy을(를) cosmetic forms
 
         switch (settings.getTmsHmsCompatibilityMod()) {
             case COMPLETELY_RANDOM:
@@ -366,7 +366,7 @@ public class Randomizer {
             tmsHmsCompatChanged = true;
         }
 
-        // Copy TM/HM compatibility to cosmetic formes if it was changed at all, and log changes
+        // Copy TM/HM compatibility을(를) cosmetic formes if it was changed at all, and log changes
         if (tmsHmsCompatChanged) {
             romHandler.copyTMCompatibilityToCosmeticFormes();
             logTMHMCompatibility(log);
@@ -396,7 +396,7 @@ public class Randomizer {
             // 1. Randomize MT compatibility
             // 2. Ensure levelup move sanity
             // 3. Follow evolutions
-            // 4. Copy to cosmetic forms
+            // 4. Copy을(를) cosmetic forms
 
             switch (settings.getMoveTutorsCompatibilityMod()) {
                 case COMPLETELY_RANDOM:
@@ -420,7 +420,7 @@ public class Randomizer {
                 tutorCompatChanged = true;
             }
 
-            // Copy move tutor compatibility to cosmetic formes if it was changed at all
+            // Copy move tutor compatibility을(를) cosmetic formes if it was changed at all
             if (tutorCompatChanged) {
                 romHandler.copyMoveTutorCompatibilityToCosmeticFormes();
                 logTutorCompatibility(log);
@@ -430,10 +430,10 @@ public class Randomizer {
 
         // Trainer Pokemon
         // 1. Add extra Trainer Pokemon
-        // 2. Set trainers to be double battles and add extra Pokemon if necessary
+        // 2. Set trainers을(를) be double battles and add extra Pokemon if necessary
         // 3. Randomize Trainer Pokemon
-        // 4. Modify rivals to carry starters
-        // 5. Force Trainer Pokemon to be fully evolved
+        // 4. Modify rivals을(를) carry starters
+        // 5. Force Trainer Pokemon을(를) be fully evolved
 
         if (settings.getAdditionalRegularTrainerPokemon() > 0
                 || settings.getAdditionalImportantTrainerPokemon() > 0
@@ -511,7 +511,7 @@ public class Randomizer {
         if (trainersChanged) {
             maybeLogTrainerChanges(log, originalTrainerNames, trainerNamesChanged, trainerMovesetsChanged);
         } else {
-            log.println("Trainers: Unchanged." + NEWLINE);
+            log.println("트레이너 포켓몬: 변경 안 함." + NEWLINE);
         }
 
         // Apply metronome only mode now that trainers have been dealt with
@@ -540,7 +540,7 @@ public class Randomizer {
             if (staticsChanged) {
                 checkValue = logStaticPokemon(log, checkValue, oldStatics);
             } else {
-                log.println("Static Pokemon: Unchanged." + NEWLINE);
+                log.println("고정 포켓몬: 변경 안 함." + NEWLINE);
             }
         }
 
@@ -560,7 +560,7 @@ public class Randomizer {
             if (totemsChanged) {
                 checkValue = logTotemPokemon(log, checkValue, oldTotems);
             } else {
-                log.println("Totem Pokemon: Unchanged." + NEWLINE);
+                log.println("토템 포켓몬: 변경 안 함." + NEWLINE);
             }
         }
 
@@ -596,7 +596,7 @@ public class Randomizer {
         if (wildsChanged) {
             logWildPokemonChanges(log);
         } else {
-            log.println("Wild Pokemon: Unchanged." + NEWLINE);
+            log.println("야생 포켓몬: 변경 안 함." + NEWLINE);
         }
 
         boolean useTimeBasedEncounters = settings.isUseTimeBasedEncounters() ||
@@ -734,7 +734,7 @@ public class Randomizer {
         for (int i = 0; i < size; i++) {
             IngameTrade oldT = oldTrades.get(i);
             IngameTrade newT = newTrades.get(i);
-            log.printf("Trade %-11s -> %-11s the %-11s        ->      %-11s -> %-15s the %s" + NEWLINE,
+            log.printf("Trade %-11s -> %-11s %-11s        ->      %-11s -> %-15s %s" + NEWLINE,
                     oldT.requestedPokemon != null ? oldT.requestedPokemon.fullName() : "Any",
                     oldT.nickname, oldT.givenPokemon.fullName(),
                     newT.requestedPokemon != null ? newT.requestedPokemon.fullName() : "Any",
@@ -985,20 +985,20 @@ public class Randomizer {
                         int itemCount = 0;
                         if (pkmn.commonHeldItem > 0) {
                             itemCount++;
-                            log.print(itemNames[pkmn.commonHeldItem] + " (common)");
+                            log.print(itemNames[pkmn.commonHeldItem] + " (일반)");
                         }
                         if (pkmn.rareHeldItem > 0) {
                             if (itemCount > 0) {
                                 log.print(", ");
                             }
                             itemCount++;
-                            log.print(itemNames[pkmn.rareHeldItem] + " (rare)");
+                            log.print(itemNames[pkmn.rareHeldItem] + " (희귀)");
                         }
                         if (pkmn.darkGrassHeldItem > 0) {
                             if (itemCount > 0) {
                                 log.print(", ");
                             }
-                            log.print(itemNames[pkmn.darkGrassHeldItem] + " (dark grass only)");
+                            log.print(itemNames[pkmn.darkGrassHeldItem] + " (흔들리는 풀숲 전용)");
                         }
                     }
                     log.println();
@@ -1102,7 +1102,7 @@ public class Randomizer {
         List<Pokemon> starters = romHandler.getPickedStarters();
         int i = 1;
         for (Pokemon starter: starters) {
-            log.println("Set starter " + i + " to " + starter.fullName());
+            log.println("스타팅 포켓몬 " + i + "을(를) " + starter.fullName());
             i++;
         }
         log.println();
@@ -1194,7 +1194,7 @@ public class Randomizer {
                 for (TrainerPokemon tpk : t.pokemon) {
                     List<Move> moves = romHandler.getMoves();
                     log.printf(tpk.toString(), itemNames[tpk.heldItem]);
-                    log.print(", Ability: " + romHandler.abilityName(romHandler.getAbilityForTrainerPokemon(tpk)));
+                    log.print(", 특성: " + romHandler.abilityName(romHandler.getAbilityForTrainerPokemon(tpk)));
                     log.print(" - ");
                     boolean first = true;
                     for (int move : tpk.moves) {
