@@ -132,6 +132,7 @@ def main():
         "원본 타입        |체력|공격|방어|특공|특방|속도",
         "pkmn.number, pkmn.fullName(), typeString",
         "logKoreanPlatinumEvolutionRules(log)",
+        "pokemonTraitsChanged || preserveKoreanPlatinumEvolutionGraph",
         "--포켓몬 종족값 및 타입--",
         "번호|이름",
         "|특성",
