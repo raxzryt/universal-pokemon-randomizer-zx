@@ -217,7 +217,7 @@ public class Randomizer {
         }
 
         // Log Pokemon traits (stats, abilities, etc) if any have changed
-        if (pokemonTraitsChanged) {
+        if (pokemonTraitsChanged || preserveKoreanPlatinumEvolutionGraph) {
             logPokemonTraitChanges(log);
         } else {
             log.println("포켓몬 종족값 및 타입: 변경 안 함" + NEWLINE);
