@@ -195,7 +195,7 @@ public class PresetMakeDialog extends javax.swing.JDialog {
                 dos.close();
                 JOptionPane.showMessageDialog(this, "Preset file saved to\n" + fh.getAbsolutePath());
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Could not save the preset file.");
+                JOptionPane.showMessageDialog(this, "프리셋 파일을 저장하지 못했습니다.");
             }
         }
     }// GEN-LAST:event_produceFileButtonActionPerformed
