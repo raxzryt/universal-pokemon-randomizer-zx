@@ -106,7 +106,7 @@ public class Randomizer {
 
         // Limit Pokemon
         // 1. Set Pokemon pool according to limits (or lack thereof)
-        // 2. If limited, remove evolutions that are outside of pool
+        // 2. If limited, remove evolutions that are outside of the pool
 
         romHandler.setPokemonPool(settings);
 
@@ -219,11 +219,11 @@ public class Randomizer {
         // Log Pokemon traits (stats, abilities, etc) if any have changed
         if (pokemonTraitsChanged) {
             logPokemonTraitChanges(log);
-            if (preserveKoreanPlatinumEvolutionGraph) {
-                logKoreanPlatinumEvolutionRules(log);
-            }
         } else {
             log.println("포켓몬 종족값 및 타입: 변경 안 함" + NEWLINE);
+        }
+        if (preserveKoreanPlatinumEvolutionGraph) {
+            logKoreanPlatinumEvolutionRules(log);
         }
 
         for (Pokemon pkmn : romHandler.getPokemon()) {
@@ -269,7 +269,7 @@ public class Randomizer {
         }
 
         // Starter Pokemon
-        // Applied after type to update strings correctly based on new types
+        // Applied after type to update the strings correctly based on new types
         switch(settings.getStartersMod()) {
             case CUSTOM:
                 romHandler.customStarters(settings);
@@ -319,7 +319,7 @@ public class Randomizer {
             movesetsChanged = true;
         }
 
-        // Show new movesets if applicable
+        // Show the new movesets if applicable
         if (movesetsChanged) {
             logMovesetChanges(log);
         } else if (settings.getMovesetsMod() == Settings.MovesetsMod.METRONOME_ONLY) {
@@ -349,7 +349,7 @@ public class Randomizer {
         // 2. Ensure levelup move sanity
         // 3. Follow evolutions
         // 4. Full HM compatibility
-        // 5. Copy을(를) cosmetic forms
+        // 5. Copy to cosmetic forms
 
         switch (settings.getTmsHmsCompatibilityMod()) {
             case COMPLETELY_RANDOM:
@@ -378,7 +378,7 @@ public class Randomizer {
             tmsHmsCompatChanged = true;
         }
 
-        // Copy TM/HM compatibility을(를) cosmetic formes if it was changed at all, and log changes
+        // Copy TM/HM compatibility to cosmetic formes if it was changed at all, and log changes
         if (tmsHmsCompatChanged) {
             romHandler.copyTMCompatibilityToCosmeticFormes();
             logTMHMCompatibility(log);
@@ -408,7 +408,7 @@ public class Randomizer {
             // 1. Randomize MT compatibility
             // 2. Ensure levelup move sanity
             // 3. Follow evolutions
-            // 4. Copy을(를) cosmetic forms
+            // 4. Copy to cosmetic forms
 
             switch (settings.getMoveTutorsCompatibilityMod()) {
                 case COMPLETELY_RANDOM:
@@ -432,7 +432,7 @@ public class Randomizer {
                 tutorCompatChanged = true;
             }
 
-            // Copy move tutor compatibility을(를) cosmetic formes if it was changed at all
+            // Copy move tutor compatibility to cosmetic formes if it was changed at all
             if (tutorCompatChanged) {
                 romHandler.copyMoveTutorCompatibilityToCosmeticFormes();
                 logTutorCompatibility(log);
@@ -442,10 +442,10 @@ public class Randomizer {
 
         // Trainer Pokemon
         // 1. Add extra Trainer Pokemon
-        // 2. Set trainers을(를) be double battles and add extra Pokemon if necessary
+        // 2. Set trainers to be double battles and add extra Pokemon if necessary
         // 3. Randomize Trainer Pokemon
-        // 4. Modify rivals을(를) carry starters
-        // 5. Force Trainer Pokemon을(를) be fully evolved
+        // 4. Modify rivals to carry starters
+        // 5. Force Trainer Pokemon to be fully evolved
 
         if (settings.getAdditionalRegularTrainerPokemon() > 0
                 || settings.getAdditionalImportantTrainerPokemon() > 0
@@ -749,7 +749,7 @@ public class Randomizer {
             log.printf("교환 %-11s -> %-11s %-11s        ->      %-11s -> %-15s %s" + NEWLINE,
                     oldT.requestedPokemon != null ? oldT.requestedPokemon.fullName() : "아무 포켓몬",
                     oldT.nickname, oldT.givenPokemon.fullName(),
-                    newT.requestedPokemon != null ? newT.requestedPokemon.fullName() : "Any",
+                    newT.requestedPokemon != null ? newT.requestedPokemon.fullName() : "아무 포켓몬",
                     newT.nickname, newT.givenPokemon.fullName());
         }
         log.println();
