@@ -88,6 +88,8 @@ def main():
         "peRandomRadioButton.setEnabled(false)",
         "mdRandomizeMovePowerCheckBox.setSelected(true)",
         "mdRandomizeMoveTypesCheckBox.setEnabled(false)",
+        "mdUpdateMovesCheckBox.setEnabled(false)",
+        "mdUpdateComboBox.setEnabled(false)",
         "always save the detailed log",
         "saveLogFile(filename, out)",
     ))
@@ -124,6 +126,8 @@ def main():
         "settings.setRandomizeMovePPs(false)",
         "settings.setRandomizeMoveTypes(false)",
         "settings.setRandomizeMoveCategory(false)",
+        "settings.setUpdateMoves(false)",
+        "settings.setUpdateMovesLegacy(false)",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getEvolutionsMod()",
         "settings.isLimitPokemon() && !preserveKoreanPlatinumEvolutionGraph",
         "settings.isChangeImpossibleEvolutions() && !preserveKoreanPlatinumEvolutionGraph",
