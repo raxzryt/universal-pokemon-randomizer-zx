@@ -27,7 +27,7 @@
               <gridbag weightx="0.0" weighty="0.0"/>
             </constraints>
             <properties>
-              <text value="Cancel"/>
+              <text value="취소"/>
             </properties>
           </component>
           <component id="e979" class="javax.swing.JButton" binding="okButton">
@@ -36,7 +36,7 @@
               <gridbag weightx="0.0" weighty="0.0"/>
             </constraints>
             <properties>
-              <text value="OK"/>
+              <text value="확인"/>
             </properties>
           </component>
         </children>
@@ -47,7 +47,7 @@
           <gridbag weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
-          <text value="Generation 1"/>
+          <text value="1세대"/>
         </properties>
       </component>
       <component id="df8a2" class="javax.swing.JCheckBox" binding="gen2CheckBox">
@@ -56,7 +56,7 @@
           <gridbag weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
-          <text value="Generation 2"/>
+          <text value="2세대"/>
         </properties>
       </component>
       <component id="c9bd1" class="javax.swing.JCheckBox" binding="gen3CheckBox">
@@ -65,7 +65,7 @@
           <gridbag weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
-          <text value="Generation 3"/>
+          <text value="3세대"/>
         </properties>
       </component>
       <component id="6c0c0" class="javax.swing.JCheckBox" binding="gen4CheckBox">
@@ -74,7 +74,7 @@
           <gridbag weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
-          <text value="Generation 4"/>
+          <text value="4세대"/>
         </properties>
       </component>
       <component id="9fbe0" class="javax.swing.JCheckBox" binding="gen5CheckBox">
@@ -83,7 +83,7 @@
           <gridbag weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
-          <text value="Generation 5"/>
+          <text value="5세대"/>
         </properties>
       </component>
       <component id="88864" class="javax.swing.JCheckBox" binding="gen6CheckBox">
@@ -92,7 +92,7 @@
           <gridbag weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
-          <text value="Generation 6"/>
+          <text value="6세대"/>
         </properties>
       </component>
       <component id="8ca76" class="javax.swing.JCheckBox" binding="gen7CheckBox">
@@ -101,7 +101,7 @@
           <gridbag weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
-          <text value="Generation 7"/>
+          <text value="7세대"/>
         </properties>
       </component>
       <component id="53cac" class="javax.swing.JLabel" binding="xyWarningLabel">
@@ -139,7 +139,7 @@
         </constraints>
         <properties>
           <font style="1"/>
-          <text value="Include Pokemon from:"/>
+          <text value="포함할 포켓몬 세대:"/>
         </properties>
       </component>
       <component id="92c12" class="javax.swing.JCheckBox" binding="allowEvolutionaryRelativesCheckBox">
@@ -148,7 +148,7 @@
           <gridbag weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
-          <text value="Allow Evolutionary Relatives"/>
+          <text value="진화 계열 포켓몬 허용"/>
         </properties>
       </component>
     </children>
