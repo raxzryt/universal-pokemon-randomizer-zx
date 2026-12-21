@@ -76,6 +76,19 @@ def main():
         "fieldItemsMod = FieldItemsMod.RANDOM",
     ))
 
+    settings_source = (ROOT / "src/com/dabomstew/pkrandom/Settings.java").read_text(encoding="utf-8")
+    require_contains("Settings.java", settings_source, (
+        "public void enforceKoreanPlatinumProfile()",
+        "setTypesMod(TypesMod.UNCHANGED)",
+        "setEvolutionsMod(EvolutionsMod.UNCHANGED)",
+        "setRandomizeMovePowers(true)",
+        "setRandomizeMoveAccuracies(false)",
+        "setRandomizeMovePPs(false)",
+        "setRandomizeMoveTypes(false)",
+        "setRandomizeMoveCategory(false)",
+        "setUpdateMoves(false)",
+    ))
+
     batch_settings = (ROOT / "src/com/dabomstew/pkrandom/BatchRandomizationSettings.java").read_text(encoding="utf-8")
     require_contains("BatchRandomizationSettings.java", batch_settings, ("generateLogFile = true;",))
 
@@ -139,8 +152,7 @@ def main():
     randomizer = (ROOT / "src/com/dabomstew/pkrandom/Randomizer.java").read_text(encoding="utf-8")
     require_contains("Randomizer.java", randomizer, (
         "private boolean isKoreanPlatinumProfile()",
-        "settings.setTypesMod(Settings.TypesMod.UNCHANGED)",
-        "settings.setEvolutionsMod(Settings.EvolutionsMod.UNCHANGED)",
+        "settings.enforceKoreanPlatinumProfile()",
         "!preserveKoreanPlatinumEvolutionGraph && settings.getTypesMod()",
         "settings.setRandomizeMovePowers(true)",
         "settings.setRandomizeMoveAccuracies(false)",
