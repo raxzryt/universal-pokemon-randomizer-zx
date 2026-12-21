@@ -3,7 +3,7 @@ package com.dabomstew.pkrandom.romhandlers;
 import com.dabomstew.pkrandom.pokemon.Evolution;
 import com.dabomstew.pkrandom.pokemon.EvolutionType;
 import com.dabomstew.pkrandom.pokemon.Pokemon;
-import com.dabomstew.pkrandom.pokemon.Species;
+import com.dabomstew.pkrandom.constants.Species;
 
 /**
  * Evolution-table transformation used only for Korean Pokemon Platinum.
