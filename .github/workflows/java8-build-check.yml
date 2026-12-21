@@ -29,9 +29,11 @@ jobs:
           javac -encoding UTF-8 -source 8 -target 8 -d build/classes @build/sources.txt
           (cd src && find . -type f ! -name '*.java' -exec cp --parents {} ../build/classes/ \;)
           jar cfe build/PokeRandoZX.jar com.dabomstew.pkrandom.newgui.NewRandomizerGUI -C build/classes .
+          jar tf build/PokeRandoZX.jar | grep -q 'com/dabomstew/pkrandom/newgui/Bundle_ko.properties'
+          jar tf build/PokeRandoZX.jar | grep -q 'com/dabomstew/pkrandom/config/gen4_offsets.ini'
           cp build/PokeRandoZX.jar dist/PokeRandoKR/
           cp launcher/launcher_WINDOWS.bat launcher/launcher_MAC.command launcher/launcher_UNIX.sh dist/PokeRandoKR/
-          cp LICENSE.txt README.md dist/PokeRandoKR/
+          cp LICENSE.txt README.md docs/사용설명서.md dist/PokeRandoKR/
           chmod +x dist/PokeRandoKR/launcher_MAC.command dist/PokeRandoKR/launcher_UNIX.sh
           cd dist
           zip -qr PokeRandoKR.zip PokeRandoKR
