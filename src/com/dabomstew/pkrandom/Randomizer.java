@@ -861,8 +861,7 @@ public class Randomizer {
                     log.print(" / ");
                 }
                 log.print(evolution.to.fullName());
-                if (pokemon.number == Species.nincada
-                        || evolution.type == EvolutionType.LEVEL_CREATE_EXTRA
+                if (evolution.type == EvolutionType.LEVEL_CREATE_EXTRA
                         || evolution.type == EvolutionType.LEVEL_IS_EXTRA) {
                     log.print(" (특수 진화 조건 유지)");
                 } else if (pokemon.evolutionsFrom.size() == 1) {
