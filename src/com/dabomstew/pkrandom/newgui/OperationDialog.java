@@ -85,7 +85,7 @@ public class OperationDialog extends javax.swing.JDialog {
 
         loadingLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         loadingLabel.setIcon(getLoadingIcon());
-        loadingLabel.setText("Loading...");
+        loadingLabel.setText("불러오는 중...");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(
                 jPanel1);
