@@ -1,0 +1,23 @@
+name: Korean resource validation
+
+on:
+  push:
+    branches:
+      - poke-rando-kr
+  pull_request:
+    branches:
+      - poke-rando-kr
+  workflow_dispatch:
+
+jobs:
+  validate-korean-resources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v4
+      - name: Python 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: 한국어 리소스 검사
+        run: python util/verify_korean_bundle.py
