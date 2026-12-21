@@ -87,6 +87,14 @@ def main():
         "saveLogFile(filename, out)",
     ))
 
+    offsets = (ROOT / "src/com/dabomstew/pkrandom/config/gen4_offsets.ini").read_text(encoding="utf-8")
+    require_contains("gen4_offsets.ini", offsets, (
+        "[Platinum (K)]",
+        "Game=CPUK",
+        "Type=Plat",
+        "CopyFrom=Platinum (U)",
+    ))
+
     gen4 = (ROOT / "src/com/dabomstew/pkrandom/romhandlers/Gen4RomHandler.java").read_text(encoding="utf-8")
     require_contains("Gen4RomHandler.java", gen4, (
         "applyKoreanPlatinumLevelOneEvolutions",
