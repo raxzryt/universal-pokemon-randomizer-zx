@@ -4204,49 +4204,15 @@ public class Gen4RomHandler extends AbstractDSRomHandler {
     }
 
     /**
-     * PokeRando KR: on Korean Pokemon Platinum, make ordinary single-path
-     * evolutions happen at level 1 while retaining the original target species.
-     *
-     * Branching evolution tables are deliberately left untouched: Gen 4 checks
-     * their conditions in slot order, so flattening every branch to LEVEL 1
-     * would make the first branch win and silently destroy the other choices.
-     * Nincada and the two extra-evolution methods are also preserved because
-     * Shedinja creation is hardcoded in the Gen 4 engine.
+     * Apply the Korean Platinum-specific level-one evolution rules without
+     * changing the original evolution targets or split selectors.
      */
     private void applyKoreanPlatinumLevelOneEvolutions() {
         if (romEntry.romType != Gen4Constants.Type_Plat
                 || !"CPUK".equalsIgnoreCase(romEntry.romCode)) {
             return;
         }
-
-        for (Pokemon pokemon : pokes) {
-            if (pokemon == null || pokemon.number == Species.nincada
-                    || pokemon.evolutionsFrom.isEmpty()) {
-                continue;
-            }
-
-            if (pokemon.evolutionsFrom.size() == 1) {
-                // A single-path evolution can safely become a plain level-1 evolution.
-                Evolution evolution = pokemon.evolutionsFrom.get(0);
-                if (evolution.type == EvolutionType.LEVEL_CREATE_EXTRA
-                        || evolution.type == EvolutionType.LEVEL_IS_EXTRA) {
-                    continue;
-                }
-                evolution.type = EvolutionType.LEVEL;
-                evolution.extraInfo = 1;
-            } else {
-                // Keep split-evolution selectors (time, gender, stats, etc.) intact,
-                // but lower their level threshold to 1 when the method uses a level.
-                // This preserves multiple targets instead of making the first slot win.
-                for (Evolution evolution : pokemon.evolutionsFrom) {
-                    if (evolution.type.usesLevel()
-                            && evolution.type != EvolutionType.LEVEL_CREATE_EXTRA
-                            && evolution.type != EvolutionType.LEVEL_IS_EXTRA) {
-                        evolution.extraInfo = 1;
-                    }
-                }
-            }
-        }
+        KoreanPlatinumEvolutionRules.apply(pokes);
     }
 
     private void writeEvolutions() {
