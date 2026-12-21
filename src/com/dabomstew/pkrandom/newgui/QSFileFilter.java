@@ -50,7 +50,7 @@ public class QSFileFilter extends FileFilter {
 
     @Override
     public String getDescription() {
-        return "Randomization Quick Settings (*.rnqs)";
+        return "랜덤화 빠른 설정 (*.rnqs)";
     }
 
 }
