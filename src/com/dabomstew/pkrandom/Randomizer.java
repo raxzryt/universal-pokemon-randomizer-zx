@@ -965,7 +965,7 @@ public class Randomizer {
                 abSpFormat = "%-16s";
             }
 
-            log.print("번호|이름" + nameSp + "|타입             |  HP|공격|방어|특공|특방|속도");
+            log.print("번호|이름" + nameSp + "|원본 타입        |체력|공격|방어|특공|특방|속도");
             int abils = romHandler.abilitiesPerPokemon();
             for (int i = 0; i < abils; i++) {
                 log.print("|특성" + (i + 1) + abSp);
@@ -1230,7 +1230,7 @@ public class Randomizer {
                     if (!first) {
                         log.print(", ");
                     }
-                    log.printf(tpk.toString(), itemNames[tpk.heldItem]);
+                    log.print(koreanTrainerPokemonString(tpk, itemNames));
                     first = false;
                 }
             }
