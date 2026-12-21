@@ -900,7 +900,7 @@ public class Randomizer {
         // Log base stats & types
         log.println("--포켓몬 종족값 및 타입--");
         if (romHandler instanceof Gen1RomHandler) {
-            log.println("번호|이름      |타입             |체력|공격|방어|속도|특수");
+            log.println("번호|이름      |원본 타입        |체력|공격|방어|속도|특수");
             for (Pokemon pkmn : allPokes) {
                 if (pkmn != null) {
                     String typeString = koreanTypeName(pkmn.primaryType);
@@ -946,7 +946,7 @@ public class Randomizer {
                     if (pkmn.secondaryType != null) {
                         typeString += "/" + koreanTypeName(pkmn.secondaryType);
                     }
-                    log.printf("%3d|" + nameSpFormat + "|%-17s|%4d|%4d|%4d|%4d|%4d|%4d", i, pkmn.fullName(), typeString,
+                    log.printf("%3d|" + nameSpFormat + "|%-17s|%4d|%4d|%4d|%4d|%4d|%4d", pkmn.number, pkmn.fullName(), typeString,
                             pkmn.hp, pkmn.attack, pkmn.defense, pkmn.spatk, pkmn.spdef, pkmn.speed);
                     if (abils > 0) {
                         log.printf("|" + abSpFormat + "|" + abSpFormat, romHandler.abilityName(pkmn.ability1),
