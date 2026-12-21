@@ -30,6 +30,7 @@ import java.io.PrintStream;
 import java.util.*;
 
 import com.dabomstew.pkrandom.pokemon.*;
+import com.dabomstew.pkrandom.constants.Species;
 import com.dabomstew.pkrandom.romhandlers.Gen1RomHandler;
 import com.dabomstew.pkrandom.romhandlers.RomHandler;
 
@@ -218,6 +219,9 @@ public class Randomizer {
         // Log Pokemon traits (stats, abilities, etc) if any have changed
         if (pokemonTraitsChanged) {
             logPokemonTraitChanges(log);
+            if (preserveKoreanPlatinumEvolutionGraph) {
+                logKoreanPlatinumEvolutionRules(log);
+            }
         } else {
             log.println("포켓몬 종족값 및 타입: 변경 안 함" + NEWLINE);
         }
@@ -840,6 +844,36 @@ public class Randomizer {
             if (changes[3]) details.add("타입 " + koreanTypeName(move.type));
             if (changes[4]) details.add("분류 " + koreanMoveCategory(move.category));
             log.println(move.name + ": " + String.join(", ", details));
+        }
+        log.println();
+    }
+
+    private void logKoreanPlatinumEvolutionRules(PrintStream log) {
+        log.println("--한국판 플래티넘 진화 경로 및 조건--");
+        for (Pokemon pokemon : romHandler.getPokemonInclFormes()) {
+            if (pokemon == null || pokemon.actuallyCosmetic || pokemon.evolutionsFrom.isEmpty()) {
+                continue;
+            }
+            log.printf("%3d | %s -> ", pokemon.number, pokemon.fullName());
+            for (int i = 0; i < pokemon.evolutionsFrom.size(); i++) {
+                Evolution evolution = pokemon.evolutionsFrom.get(i);
+                if (i > 0) {
+                    log.print(" / ");
+                }
+                log.print(evolution.to.fullName());
+                if (pokemon.number == Species.nincada
+                        || evolution.type == EvolutionType.LEVEL_CREATE_EXTRA
+                        || evolution.type == EvolutionType.LEVEL_IS_EXTRA) {
+                    log.print(" (특수 진화 조건 유지)");
+                } else if (pokemon.evolutionsFrom.size() == 1) {
+                    log.print(" (레벨 1)");
+                } else if (evolution.type.usesLevel()) {
+                    log.print(" (분기 조건 유지, 레벨 1)");
+                } else {
+                    log.print(" (원본 분기 조건 유지)");
+                }
+            }
+            log.println();
         }
         log.println();
     }
