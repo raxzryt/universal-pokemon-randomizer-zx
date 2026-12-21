@@ -117,6 +117,25 @@ def main():
         "pokemon.number == Species.nincada",
     ))
 
+    for rel, forbidden in (
+        ("src/com/dabomstew/pkrandom/newgui/CustomNamesEditorDialog.java", (
+            "Welcome to the custom names editor",
+            "Randomize Trainer Names",
+            "unsaved changes to your custom names",
+        )),
+        ("src/com/dabomstew/pkrandom/newgui/NewRandomizerGUI.java", (
+            "Would you like to output your 3DS game",
+            "Current Settings String:",
+            "Load Settings String:",
+            "Get/Load Settings String",
+            "Misc. Tweaks",
+        )),
+    ):
+        source = (ROOT / rel).read_text(encoding="utf-8")
+        remaining = [phrase for phrase in forbidden if phrase in source]
+        if remaining:
+            raise ValueError(f"{rel}: 남은 영문 UI 문구: " + ", ".join(remaining))
+
     randomizer = (ROOT / "src/com/dabomstew/pkrandom/Randomizer.java").read_text(encoding="utf-8")
     require_contains("Randomizer.java", randomizer, (
         "private boolean isKoreanPlatinumProfile()",
