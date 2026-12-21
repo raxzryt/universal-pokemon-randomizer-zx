@@ -75,7 +75,7 @@ public class Settings {
         LEGENDARIES, STRONG_LEGENDARIES, ALL
     }
 
-    private BaseStatisticsMod baseStatisticsMod = BaseStatisticsMod.UNCHANGED;
+    private BaseStatisticsMod baseStatisticsMod = BaseStatisticsMod.RANDOM;
     private boolean baseStatsFollowEvolutions;
     private boolean baseStatsFollowMegaEvolutions;
     private boolean assignEvoStatsRandomly;
@@ -89,7 +89,7 @@ public class Settings {
         UNCHANGED, RANDOMIZE
     }
 
-    private AbilitiesMod abilitiesMod = AbilitiesMod.UNCHANGED;
+    private AbilitiesMod abilitiesMod = AbilitiesMod.RANDOMIZE;
     private boolean allowWonderGuard = true;
     private boolean abilitiesFollowEvolutions;
     private boolean abilitiesFollowMegaEvolutions;
@@ -135,7 +135,7 @@ public class Settings {
     private boolean evosAllowAltFormes;
 
     // Move data
-    private boolean randomizeMovePowers;
+    private boolean randomizeMovePowers = true;
     private boolean randomizeMoveAccuracies;
     private boolean randomizeMovePPs;
     private boolean randomizeMoveTypes;
@@ -148,9 +148,9 @@ public class Settings {
         UNCHANGED, RANDOM_PREFER_SAME_TYPE, COMPLETELY_RANDOM, METRONOME_ONLY
     }
 
-    private MovesetsMod movesetsMod = MovesetsMod.UNCHANGED;
-    private boolean startWithGuaranteedMoves;
-    private int guaranteedMoveCount = 2;
+    private MovesetsMod movesetsMod = MovesetsMod.COMPLETELY_RANDOM;
+    private boolean startWithGuaranteedMoves = true;
+    private int guaranteedMoveCount = 4;
     private boolean reorderDamagingMoves;
     private boolean movesetsForceGoodDamaging;
     private int movesetsGoodDamagingPercent = 0;
@@ -161,7 +161,7 @@ public class Settings {
         UNCHANGED, RANDOM, DISTRIBUTED, MAINPLAYTHROUGH, TYPE_THEMED, TYPE_THEMED_ELITE4_GYMS
     }
 
-    private TrainersMod trainersMod = TrainersMod.UNCHANGED;
+    private TrainersMod trainersMod = TrainersMod.RANDOM;
     private boolean rivalCarriesStarterThroughout;
     private boolean trainersUsePokemonOfSimilarStrength;
     private boolean trainersMatchTypingDistribution;
@@ -173,8 +173,8 @@ public class Settings {
     private boolean randomizeTrainerClassNames;
     private boolean trainersForceFullyEvolved;
     private int trainersForceFullyEvolvedLevel = 30;
-    private boolean trainersLevelModified;
-    private int trainersLevelModifier = 0; // -50 ~ 50
+    private boolean trainersLevelModified = true;
+    private int trainersLevelModifier = 50; // +50 means 150% of original trainer levels
     private int eliteFourUniquePokemonNumber = 0; // 0 ~ 2
     private boolean allowTrainerAlternateFormes;
     private boolean swapTrainerMegaEvos;
@@ -199,13 +199,13 @@ public class Settings {
         NONE, SIMILAR_STRENGTH, CATCH_EM_ALL, TYPE_THEME_AREAS
     }
 
-    private WildPokemonMod wildPokemonMod = WildPokemonMod.UNCHANGED;
+    private WildPokemonMod wildPokemonMod = WildPokemonMod.RANDOM;
     private WildPokemonRestrictionMod wildPokemonRestrictionMod = WildPokemonRestrictionMod.NONE;
     private boolean useTimeBasedEncounters;
     private boolean blockWildLegendaries = true;
-    private boolean useMinimumCatchRate;
-    private int minimumCatchRateLevel = 1;
-    private boolean randomizeWildPokemonHeldItems;
+    private boolean useMinimumCatchRate = true;
+    private int minimumCatchRateLevel = 3; // Super minimum catch rate
+    private boolean randomizeWildPokemonHeldItems = true;
     private boolean banBadRandomWildPokemonHeldItems;
     private boolean balanceShakingGrass;
     private boolean wildLevelsModified;
@@ -248,7 +248,7 @@ public class Settings {
         UNCHANGED, RANDOM
     }
 
-    private TMsMod tmsMod = TMsMod.UNCHANGED;
+    private TMsMod tmsMod = TMsMod.RANDOM;
     private boolean tmLevelUpMoveSanity;
     private boolean keepFieldMoveTMs;
     private boolean fullHMCompat;
@@ -295,7 +295,7 @@ public class Settings {
         UNCHANGED, SHUFFLE, RANDOM, RANDOM_EVEN
     }
 
-    private FieldItemsMod fieldItemsMod = FieldItemsMod.UNCHANGED;
+    private FieldItemsMod fieldItemsMod = FieldItemsMod.RANDOM;
     private boolean banBadRandomFieldItems;
 
     public enum ShopItemsMod {
